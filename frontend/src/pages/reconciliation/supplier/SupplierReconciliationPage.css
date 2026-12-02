@@ -249,8 +249,19 @@
 }
 
 .supplier-reconciliation .sr-filter-date {
+  padding: 6px 10px;
+  border: 1px dashed #c9d9ce;
+  border-radius: 8px;
+  background: transparent;
   color: var(--sr-muted);
+  font: inherit;
   font-size: 12px;
+  cursor: pointer;
+}
+
+.supplier-reconciliation .sr-filter-date:hover {
+  border-style: solid;
+  color: #23754a;
 }
 
 .supplier-reconciliation .sr-filter-actions {
@@ -1970,114 +1981,442 @@
   }
 }
 
+
+
 /* ==========================================
-   SUPPLIER - RECONCILIATION STATUS BADGES
+   SUPPLIER - CLICKABLE RECONCILIATION TABLE
    ========================================== */
 
 .supplier-reconciliation
-.sr-reconciliation-content .rco-status {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
+.sr-reconciliation-list {
+  min-width: 0;
+}
 
+.supplier-reconciliation
+.sr-reconciliation-table {
+  width: 100%;
+  min-width: 820px;
+}
+
+.supplier-reconciliation
+.sr-reconciliation-table th {
+  padding: 12px 14px;
+  white-space: nowrap;
+}
+
+.supplier-reconciliation
+.sr-reconciliation-table td {
+  padding: 15px 14px;
+  vertical-align: middle;
+}
+
+.supplier-reconciliation
+.sr-clickable-row {
+  cursor: pointer;
+  transition: background-color .18s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .supplier-reconciliation
+  .sr-clickable-row:hover > td {
+    background: #edf5ef;
+  }
+
+  .supplier-reconciliation
+  .sr-clickable-row:hover .sr-row-plan-link {
+    color: #195b38;
+  }
+}
+
+.supplier-reconciliation
+.sr-clickable-row:focus-within > td {
+  background: #edf5ef;
+}
+
+/* PLAN NAME */
+
+.supplier-reconciliation .sr-row-plan-link {
+  display: inline-block;
+  color: #23754a;
+  font-size: 13px;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.supplier-reconciliation
+.sr-row-plan-link:focus-visible {
+  outline: 2px solid #23754a;
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+/* PROVIDER */
+
+.supplier-reconciliation .sr-provider-cell {
+  display: grid;
+  gap: 5px;
+  max-width: 220px;
+  min-width: 0;
+}
+
+.supplier-reconciliation
+.sr-provider-cell strong {
+  color: #365643;
+  font-size: 12.5px;
+  font-weight: 650;
+}
+
+.supplier-reconciliation
+.sr-provider-cell small {
+  color: #718378;
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+/* NUMERIC COLUMNS */
+
+.supplier-reconciliation
+.sr-reconciliation-table th:nth-child(4),
+
+.supplier-reconciliation
+.sr-reconciliation-table th:nth-child(5),
+
+.supplier-reconciliation
+.sr-reconciliation-table th:nth-child(6),
+
+.supplier-reconciliation
+.sr-reconciliation-table .sr-number-cell {
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* STATUS */
+
+.supplier-reconciliation
+.sr-reconciliation-table th:last-child,
+
+.supplier-reconciliation
+.sr-reconciliation-table td:last-child {
+  text-align: center;
+}
+
+.supplier-reconciliation
+.sr-reconciliation-table .sr-status {
   width: max-content;
   max-width: none;
-  padding: 5px 10px;
-
-  border: 0;
-  border-radius: 20px;
-
-  background: #eef2ef;
-  color: #60796a;
-
-  font-size: 11.5px;
-  font-weight: 600;
-  line-height: 1.5;
-
   white-space: nowrap;
-  word-break: normal;
-  overflow-wrap: normal;
 }
 
-/* Dấu chấm trạng thái */
-
 .supplier-reconciliation
-.sr-reconciliation-content .rco-status::before {
-  content: "";
-  display: inline-block;
-  flex-shrink: 0;
-
-  width: 6px;
-  height: 6px;
-
-  border-radius: 50%;
-  background: currentColor;
-}
-
-/* Chờ thực hiện */
-
+.sr-status[data-status="HISTORY"],
 .supplier-reconciliation
-.sr-reconciliation-content
-.rco-status[data-status="AWAITING_EXECUTION"] {
-  background: #fff4e2;
-  color: #986a25;
-}
-
-/* Đang thực hiện */
-
-.supplier-reconciliation
-.sr-reconciliation-content
-.rco-status[data-status="IN_PROGRESS"] {
-  background: #edf4fc;
-  color: #32618b;
-}
-
-/* Chờ đối soát */
-
-.supplier-reconciliation
-.sr-reconciliation-content
-.rco-status[data-status="PENDING_RECONCILIATION"] {
-  background: #fff4e2;
-  color: #986a25;
-}
-
-/* Hoàn thành / Đã đối soát */
-
-.supplier-reconciliation
-.sr-reconciliation-content
-.rco-status[data-status="COMPLETED"],
-
-.supplier-reconciliation
-.sr-reconciliation-content
-.rco-status[data-status="RECONCILED"] {
-  background: #e7f2e9;
-  color: #23754a;
-}
-
-/* Có ngoại lệ */
-
-.supplier-reconciliation
-.sr-reconciliation-content
-.rco-status[data-status="EXCEPTION"] {
-  background: #fcebe7;
-  color: #ad4940;
-}
-
-/* Phiên bản lịch sử */
-
-.supplier-reconciliation
-.sr-reconciliation-content
-.rco-status[data-status="HISTORY"] {
+.sr-status[data-status="INACTIVE"] {
   background: #eef0f2;
   color: #718096;
 }
 
-/* Chưa đối soát */
+.supplier-reconciliation
+.sr-status[data-status="AWAITING_TRANSPORT"] {
+  background: #edf4fc;
+  color: #32618b;
+}
 
 .supplier-reconciliation
-.sr-reconciliation-content
-.rco-status[data-status="UNAVAILABLE"] {
-  background: #eef2ef;
+.sr-status[data-status="DECLINED"] {
+  background: #fcebe7;
+  color: #ad4940;
+}
+
+/* Explains why KPI counts differ from the plan list */
+.supplier-reconciliation .sr-kpi-scope-note {
+  margin: 12px 0 0;
+  padding: 11px 14px;
+  border: 1px solid #d7e4f2;
+  border-left: 4px solid #5b8fc0;
+  border-radius: 10px;
+  background: #f4f8fc;
+  color: #36556f;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .supplier-reconciliation .sr-clickable-row {
+    transition: none;
+  }
+}
+
+
+/* ==========================================
+   SUPPLIER - RECONCILIATION DETAIL PAGE
+   ========================================== */
+
+.supplier-reconciliation.sr-detail-page {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+/* BACK LINK */
+
+.supplier-reconciliation .sr-detail-back {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 8px;
+
+  padding: 8px 12px;
+
+  border: 1px solid #ccded2;
+  border-radius: 8px;
+
+  background: #ffffff;
+  color: #23754a;
+
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.supplier-reconciliation .sr-detail-back:hover {
+  background: #edf5ef;
+}
+
+/* DETAIL WORKSPACE */
+
+.supplier-reconciliation .sr-detail-content {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Bỏ header Legacy vì Supplier đã có header riêng */
+
+.supplier-reconciliation
+.sr-detail-content .cp12-page-header {
+  display: none;
+}
+
+.supplier-reconciliation
+.sr-detail-content .cp12 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+
+  gap: 16px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+
+  margin: 0;
+  padding: 0;
+}
+
+/* DETAIL PANELS */
+
+.supplier-reconciliation
+.sr-detail-content .cp12-panel {
+  box-sizing: border-box;
+
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+
+  margin: 0;
+  padding: 18px 20px;
+
+  border: 1px solid #dce7df;
+  border-radius: 12px;
+
+  background: #ffffff;
+  box-shadow: none;
+}
+
+.supplier-reconciliation
+.sr-detail-content .cp12-panel h2 {
+  margin: 0 0 12px;
+
+  color: #183b29;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.supplier-reconciliation
+.sr-detail-content .cp12-panel p {
   color: #60796a;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.supplier-reconciliation
+.sr-detail-content .cp12-panel h3 {
+  color: #183b29;
+  font-size: 14px;
+}
+
+/* SUMMARY PANEL */
+
+.supplier-reconciliation
+.sr-detail-content .cp12 > .cp12-panel:first-of-type {
+  background: linear-gradient(
+    135deg,
+    #ffffff,
+    #f3f8f4
+  );
+
+  border-color: #cddfd2;
+}
+
+/* DATA TABLES */
+
+.supplier-reconciliation
+.sr-detail-content .cp12-scroll {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+
+  overflow-x: auto;
+}
+
+.supplier-reconciliation
+.sr-detail-content .cp12-scroll table {
+  width: 100%;
+  border-collapse: collapse;
+
+  font-size: 12px;
+}
+
+.supplier-reconciliation
+.sr-detail-content .cp12-scroll thead th {
+  padding: 12px;
+
+  background: #edf4ee;
+  color: #526e5d;
+
+  font-size: 11.5px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.supplier-reconciliation
+.sr-detail-content .cp12-scroll
+tbody :is(td, th) {
+  padding: 12px;
+
+  border-bottom: 1px solid #e4ece6;
+
+  color: #365643;
+  font-size: 12px;
+  vertical-align: middle;
+}
+
+.supplier-reconciliation
+.sr-detail-content .cp12-scroll small {
+  display: block;
+  margin-top: 5px;
+
+  color: #718378;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* WAVE / ISSUE ACCORDIONS */
+
+.supplier-reconciliation
+.sr-detail-content .cp12-detail {
+  margin: 10px 0;
+  padding: 0;
+
+  border: 1px solid #dce7df;
+  border-radius: 10px;
+
+  background: #f8fbf9;
+  overflow: hidden;
+}
+
+.supplier-reconciliation
+.sr-detail-content .cp12-detail summary {
+  padding: 14px 16px;
+
+  color: #23754a;
+  font-size: 13px;
+  font-weight: 650;
+
+  cursor: pointer;
+}
+
+.supplier-reconciliation
+.sr-detail-content .cp12-detail[open] summary {
+  border-bottom: 1px solid #dce7df;
+  background: #edf5ef;
+}
+
+.supplier-reconciliation
+.sr-detail-content .cp12-detail > p {
+  margin: 12px 16px;
+}
+
+.supplier-reconciliation
+.sr-detail-content .cp12-detail > ul {
+  margin: 12px 16px;
+  padding-left: 20px;
+}
+
+.supplier-reconciliation
+.sr-detail-content .cp12-detail > ul > li {
+  padding: 10px 0;
+
+  color: #365643;
+  border-bottom: 1px solid #e4ece6;
+}
+
+.supplier-reconciliation
+.sr-detail-content .cp12-detail > ul > li:last-child {
+  border-bottom: 0;
+}
+
+/* ACTION BUTTONS */
+
+.supplier-reconciliation
+.sr-detail-content
+:is(.dssr-primary-button, .dssr-secondary-button) {
+  min-height: 38px;
+  padding: 9px 13px;
+
+  border-radius: 8px;
+
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+/* INPUTS */
+
+.supplier-reconciliation
+.sr-detail-content
+:is(input:not([type="checkbox"]):not([type="radio"]),
+select, textarea) {
+  max-width: 100%;
+
+  border: 1px solid #ccded2;
+  border-radius: 8px;
+
+  background: #ffffff;
+  color: #365643;
+
+  font-family: inherit;
+  font-size: 13px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+  .supplier-reconciliation
+  .sr-detail-content .cp12-panel {
+    padding: 15px;
+  }
+
+  .supplier-reconciliation
+  .sr-detail-content .cp12-panel h2 {
+    font-size: 15px;
+  }
 }

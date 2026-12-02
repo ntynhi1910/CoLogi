@@ -51,6 +51,11 @@ const PlanPublicationPage = lazy(() => import('./pages/PlanPublicationPage'))
 const InventoryWorkspace = lazy(() => import('./pages/ExecutionWorkspace').then(module => ({ default: module.InventoryWorkspace })))
 const ExecutionWorkspace = lazy(() => import('./pages/ExecutionWorkspace').then(module => ({ default: module.ExecutionWorkspace })))
 const ReconciliationWorkspace = lazy(() => import('./pages/ReconciliationWorkspace.tsx'))
+const PurchasingReconciliationPage = lazy(
+  () => import(
+    './pages/reconciliation/purchasing/PurchasingReconciliationPage.tsx'
+  )
+)
 const SupplierReconciliationPage = lazy(
   () => import(
     './pages/reconciliation/supplier/SupplierReconciliationPage.tsx'
@@ -155,7 +160,14 @@ export default function App() {
           </Route>
           <Route element={<PurchasingScheduleRoute />}>
             <Route path="/purchasing/receipts/:code?" element={<Suspense fallback={<p>Đang tải lịch nhận…</p>}><PlanPublicationPage audience="purchasing" /></Suspense>} />
-            <Route path="/purchasing/reconciliation/:code?" element={<Suspense fallback={<p>Đang tải đối soát…</p>}><ReconciliationWorkspace audience="purchasing" /></Suspense>} />
+            <Route
+              path="/purchasing/reconciliation/:code?"
+              element={
+                <Suspense fallback={<p>Đang tải đối soát…</p>}>
+                  <PurchasingReconciliationPage />
+                </Suspense>
+              }
+            />
           </Route>
           <Route element={<PurchasingRoute />}>
             <Route

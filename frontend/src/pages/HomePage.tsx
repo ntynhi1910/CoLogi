@@ -13,6 +13,7 @@ import { hasEffectiveFinalPlan, publicationLabels, publicationPaths, type Public
 import './HomePage.css'
 import RoleAnalytics, {
   DonutChart,
+  demandStatusSlices,
 } from './foundation/RoleAnalytics'
 type IconName = 'grid' | 'box' | 'truck' | 'clock' | 'check' | 'arrow' | 'chevron'
   | 'shield' | 'refresh' | 'calendar' | 'alert' | 'file' | 'layers' | 'spark' | 'user'
@@ -854,13 +855,13 @@ workItems = supplierWorkList
 <div className="clh-section-head">
   <div>
     <span className="clh-section-eyebrow">
-      {activeRole === 'MANAGER' || isSupplier
+      {isPurchasing || isSupplier
         ? '03 · CƠ CẤU'
         : 'STATUS BREAKDOWN'}
     </span>
 
     <h3>
-      {activeRole === 'MANAGER'
+      {isPurchasing
         ? 'Cơ cấu trạng thái nhu cầu'
         : isSupplier
           ? 'Kết quả phản hồi cung ứng'
@@ -872,6 +873,8 @@ workItems = supplierWorkList
     <p>
       {activeRole === 'MANAGER'
         ? 'Tổng hợp các nhu cầu trong phạm vi quản lý'
+        : activeRole === 'PURCHASING_STAFF'
+          ? 'Chỉ thống kê nhu cầu do bạn tạo'
         : isSupplier
           ? 'Phân loại theo tình trạng phản hồi hiện tại'
           : 'Phân bổ theo trạng thái hiện tại'}
@@ -895,6 +898,12 @@ workItems = supplierWorkList
 
 ) : activeRole === 'MANAGER' ? (
   <DonutChart slices={managerDemandSlices} />
+) : activeRole === 'PURCHASING_STAFF' ? (
+  <DonutChart
+    slices={demandStatusSlices(
+      demands.filter((row) => row.created_by_id === user.id)
+    )}
+  />
 ) : isSupplier ? (
   <DonutChart slices={supplierResponseSlices} />
 ) : isTransport ? (

@@ -155,6 +155,28 @@ function topGroups(rows: BarRow[], limit = 6): BarRow[] {
     .slice(0, limit)
 }
 
+const demandStatuses = [
+  ['DRAFT', 'Bản nháp'],
+  ['SUBMITTED', 'Đã gửi'],
+  ['PLANNING', 'Đang lập kế hoạch'],
+  ['PLANNED', 'Đã lập kế hoạch'],
+  ['CANCELLED', 'Đã hủy'],
+  ['LEGACY_PLANNED', 'Chưa có FinalPlan hiệu lực'],
+] as const
+
+/** Demand status breakdown shared by the home status card and the analytics donut. */
+// eslint-disable-next-line react-refresh/only-export-components
+export function demandStatusSlices(rows: DeliveryDemand[]): Slice[] {
+  return demandStatuses.map(([status, label], i) => ({
+    label,
+    value: rows.filter((row) => {
+      if (hasEffectiveFinalPlan(row.logistics_status)) return status === 'PLANNED'
+      return (row.status === 'PLANNED' ? 'LEGACY_PLANNED' : row.status) === status
+    }).length,
+    color: palette[i] ?? '#738276',
+  }))
+}
+
 /* =========================================
    ANALYTICS DATA BY ROLE
 ========================================= */
@@ -197,15 +219,6 @@ function makeData(props: Props, days: number): DashboardData {
         }
       }
     })
-
-    const statuses = [
-      ['DRAFT', 'Bản nháp'],
-      ['SUBMITTED', 'Đã gửi'],
-      ['PLANNING', 'Đang lập kế hoạch'],
-      ['PLANNED', 'Đã lập kế hoạch'],
-      ['CANCELLED', 'Đã hủy'],
-      ['LEGACY_PLANNED', 'Chưa có FinalPlan hiệu lực'],
-    ]
 
     return {
       barTitle: manager
@@ -257,14 +270,7 @@ function makeData(props: Props, days: number): DashboardData {
         ? 'Tổng hợp các nhu cầu trong phạm vi quản lý'
         : 'Chỉ thống kê nhu cầu do bạn tạo',
 
-      slices: statuses.map(([status, label], i) => ({
-        label,
-        value: rows.filter((row) => {
-          if (isPlanned(row)) return status === 'PLANNED'
-          return (row.status === 'PLANNED' ? 'LEGACY_PLANNED' : row.status) === status
-        }).length,
-        color: palette[i] ?? '#738276',
-      })),
+      slices: demandStatusSlices(rows),
 
       note: manager
         ? 'Dữ liệu được Backend cấp quyền cho Manager. Đây là thống kê chỉ xem.'
@@ -1027,7 +1033,8 @@ export default function RoleAnalytics(props: Props) {
 
 {props.activeRole !== 'SUPPLIER' &&
   props.activeRole !== 'MANAGER' &&
-  props.activeRole !== 'TRANSPORT_PROVIDER' && (
+  props.activeRole !== 'TRANSPORT_PROVIDER' &&
+  props.activeRole !== 'PURCHASING_STAFF' && (
     <article className="cla-card cla-card--pie">
       <header>
         <span>03 · CƠ CẤU</span>

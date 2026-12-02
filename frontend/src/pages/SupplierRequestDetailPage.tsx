@@ -8,6 +8,7 @@ import type {
 } from '../types/supplier'
 import './SupplierRequestDetailPage.css'
 import { SupplierLifecyclePanels } from './foundation/SupplierLifecyclePanels'
+import TimePicker from '../components/TimePicker'
 interface ItemResponse {
   confirmedWeight: string
   declineReason: string
@@ -449,22 +450,24 @@ if (
             </label>
             <label>
               <span>Giờ bắt đầu</span>
-              <input
-                type="time"
+              <TimePicker
                 value={readyStartTime}
-                onChange={(event) => setReadyStartTime(event.target.value)}
+                onChange={setReadyStartTime}
                 disabled={!isEditable || !hasPositiveQuantity}
                 required={isEditable && hasPositiveQuantity}
+                title="Chọn giờ bắt đầu"
+                ariaLabel="Giờ bắt đầu"
               />
             </label>
             <label>
               <span>Giờ kết thúc</span>
-              <input
-                type="time"
+              <TimePicker
                 value={readyEndTime}
-                onChange={(event) => setReadyEndTime(event.target.value)}
+                onChange={setReadyEndTime}
                 disabled={!isEditable || !hasPositiveQuantity}
                 required={isEditable && hasPositiveQuantity}
+                title="Chọn giờ kết thúc"
+                ariaLabel="Giờ kết thúc"
               />
             </label>
           </div>

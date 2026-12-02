@@ -1,83 +1,1524 @@
 
-/* ===================================
-   PURCHASING RECONCILIATION
-   =================================== */
+/* ==========================================
+   COLOGI - PURCHASING RECONCILIATION
+   ========================================== */
 
 .purchasing-reconciliation {
+  --pcr-primary: #23754a;
+  --pcr-heading: #183b29;
+  --pcr-text: #365643;
+  --pcr-muted: #718378;
+  --pcr-border: #dce7df;
+  --pcr-light: #e7f1e9;
+
   display: grid;
-  gap: 20px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
+
+  color: var(--pcr-text);
+  font-size: 13px;
+}
+
+.purchasing-reconciliation *,
+.purchasing-reconciliation *::before,
+.purchasing-reconciliation *::after {
+  box-sizing: border-box;
+}
+
+.purchasing-reconciliation
+:is(button, input, select, textarea) {
+  font-family: inherit;
+}
+
+.purchasing-reconciliation
+:is(button, input, select, a):focus-visible {
+  outline: 2px solid #23754a;
+  outline-offset: 3px;
+}
+
+/* ==========================================
+   PAGE HEADER
+   ========================================== */
+
+.purchasing-reconciliation .pcr-page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 4px 0;
+}
+
+.purchasing-reconciliation .pcr-page-header > div {
+  flex: 1;
   min-width: 0;
 }
 
-.purchasing-reconciliation-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  flex-wrap: wrap;
-  gap: 20px;
+.purchasing-reconciliation .pcr-page-header h1 {
+  margin: 0 0 6px;
+  color: var(--pcr-heading);
+  font-size: clamp(24px, 2.5vw, 29px);
+  line-height: 1.3;
+  font-weight: 750;
 }
 
-.purchasing-reconciliation-eyebrow {
-  color: #638573;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1px;
-}
-
-.purchasing-reconciliation-header h1 {
-  margin: 8px 0;
-  color: #164b30;
-  font-size: 28px;
-  line-height: 1.25;
-}
-
-.purchasing-reconciliation-header p {
-  max-width: 680px;
+.purchasing-reconciliation .pcr-page-header p {
   margin: 0;
-  color: #718475;
+  color: var(--pcr-muted);
   font-size: 13px;
   line-height: 1.6;
 }
 
-.purchasing-reconciliation-back {
-  color: #17653f;
+/* ==========================================
+   BUTTONS
+   ========================================== */
+
+.purchasing-reconciliation .pcr-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 39px;
+  padding: 9px 13px;
+
+  border: 1px solid #ccded2;
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--pcr-primary);
+
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+
+  transition:
+    background-color .18s,
+    border-color .18s;
+}
+
+.purchasing-reconciliation .pcr-button svg {
+  flex-shrink: 0;
+}
+
+.purchasing-reconciliation
+.pcr-button:hover:not(:disabled) {
+  background: #edf5ef;
+  border-color: #a8c9b2;
+}
+
+.purchasing-reconciliation .pcr-button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.purchasing-reconciliation .pcr-button-primary {
+  border-color: #23754a;
+  background: #23754a;
+  color: #ffffff;
+}
+
+.purchasing-reconciliation
+.pcr-button-primary:hover:not(:disabled) {
+  background: #195b38;
+}
+
+.purchasing-reconciliation .pcr-icon-button {
+  width: 40px;
+  padding: 0;
+}
+
+.purchasing-reconciliation .pcr-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  color: var(--pcr-primary);
+  font-size: 12.5px;
+  font-weight: 650;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.purchasing-reconciliation .pcr-text-link:hover {
+  color: #183b29;
+}
+
+/* ==========================================
+   TABS
+   ========================================== */
+
+.purchasing-reconciliation .pcr-tabs {
+  display: flex;
+  align-items: stretch;
+  flex-wrap: nowrap;
+  gap: 25px;
+
+  min-width: 0;
+  width: 100%;
+  border-bottom: 1px solid var(--pcr-border);
+  overflow-x: auto;
+}
+
+.purchasing-reconciliation .pcr-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  gap: 8px;
+
+  min-height: 44px;
+  padding: 12px 5px 13px;
+
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--pcr-muted);
+
+  font-size: 14px;
+  font-weight: 550;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.purchasing-reconciliation .pcr-tab:hover {
+  color: var(--pcr-primary);
+}
+
+.purchasing-reconciliation
+.pcr-tab[aria-pressed="true"] {
+  color: var(--pcr-primary);
+  border-bottom-color: var(--pcr-primary);
+  font-weight: 700;
+}
+
+/* ==========================================
+   FILTERS
+   ========================================== */
+
+.purchasing-reconciliation .pcr-filter-panel {
+  min-width: 0;
+  padding: 13px 16px;
+
+  border: 1px solid var(--pcr-border);
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.purchasing-reconciliation .pcr-filter-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.purchasing-reconciliation .pcr-filter-period {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--pcr-muted);
+}
+
+.purchasing-reconciliation
+.pcr-filter-period select {
+  width: 220px;
+  max-width: 100%;
+  min-height: 39px;
+  padding: 8px 12px;
+
+  border: 1px solid #d4e2d8;
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--pcr-heading);
+  font-size: 13px;
+}
+
+.purchasing-reconciliation .pcr-filter-date {
+  color: var(--pcr-muted);
+  font-size: 12px;
+}
+
+.purchasing-reconciliation .pcr-filter-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.purchasing-reconciliation .pcr-filter-count {
+  display: grid;
+  place-items: center;
+
+  min-width: 19px;
+  height: 19px;
+  padding: 0 4px;
+
+  border-radius: 20px;
+  background: #e7f1e9;
+  color: #23754a;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.purchasing-reconciliation .pcr-filter-chevron {
+  display: inline-flex;
+  transition: transform .18s;
+}
+
+.purchasing-reconciliation
+.pcr-filter-chevron[data-open="true"] {
+  transform: rotate(180deg);
+}
+
+.purchasing-reconciliation .pcr-advanced-filters {
+  min-width: 0;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--pcr-border);
+}
+
+.purchasing-reconciliation
+.pcr-advanced-filters[hidden] {
+  display: none !important;
+}
+
+/* Bộ lọc nghiệp vụ dùng chung */
+
+.purchasing-reconciliation
+.pcr-advanced-filters :is(.rco-panel, .cp12-panel) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.purchasing-reconciliation
+.pcr-advanced-filters
+:is(.rco-section-heading, .cp12-filter-header) {
+  display: none;
+}
+
+.purchasing-reconciliation
+.pcr-advanced-filters
+:is(.rco-filter-grid, .cp12-filter-grid) {
+  display: grid;
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 14px;
+  margin: 0;
+}
+
+.purchasing-reconciliation
+.pcr-advanced-filters label {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+
+  color: #52695b;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.purchasing-reconciliation
+.pcr-advanced-filters :is(input, select) {
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  padding: 8px 11px;
+
+  border: 1px solid #d4e2d8;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #214c34;
+  font-size: 13px;
+}
+
+/* ==========================================
+   CONTENT / PANELS
+   ========================================== */
+
+.purchasing-reconciliation .pcr-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  min-width: 0;
+}
+
+.purchasing-reconciliation
+.pcr-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.purchasing-reconciliation
+.pcr-section-heading h2 {
+  margin: 0;
+  color: var(--pcr-heading);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.purchasing-reconciliation .pcr-mode {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  color: var(--pcr-muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.purchasing-reconciliation .pcr-mode::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #32865b;
+}
+
+.purchasing-reconciliation .pcr-panel {
+  min-width: 0;
+  padding: 18px 20px;
+
+  border: 1px solid var(--pcr-border);
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.purchasing-reconciliation .pcr-panel-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.purchasing-reconciliation .pcr-panel-heading h2 {
+  margin: 0;
+  color: var(--pcr-heading);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.purchasing-reconciliation .pcr-panel-heading p {
+  margin: 5px 0 0;
+  color: var(--pcr-muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.purchasing-reconciliation .pcr-count {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 9px;
+
+  border-radius: 20px;
+  background: #eef4ef;
+  color: #526e5d;
+
+  font-size: 11px;
+  font-weight: 550;
+  white-space: nowrap;
+}
+
+/* ==========================================
+   KPI
+   ========================================== */
+
+.purchasing-reconciliation .pcr-kpi-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(5, minmax(0, 1fr));
+
+  gap: 12px;
+}
+
+.purchasing-reconciliation .pcr-kpi-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+
+  min-width: 0;
+  min-height: 170px;
+  padding: 16px;
+
+  border: 1px solid var(--pcr-border);
+  border-radius: 12px;
+  background: #ffffff;
+
+  transition:
+    border-color .18s,
+    box-shadow .18s;
+}
+
+.purchasing-reconciliation .pcr-kpi-card:hover {
+  border-color: #a8c9b2;
+  box-shadow: 0 4px 14px rgba(24, 59, 41, .05);
+}
+
+.purchasing-reconciliation .pcr-kpi-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+
+  width: 38px;
+  height: 38px;
+
+  border-radius: 10px;
+  background: #e7f1e9;
+  color: #23754a;
+}
+
+.purchasing-reconciliation
+.pcr-kpi-card[data-tone="amber"] .pcr-kpi-icon {
+  background: #faf0de;
+  color: #a37528;
+}
+
+.purchasing-reconciliation .pcr-kpi-label {
+  color: #60796a;
+  font-size: 12.5px;
+  font-weight: 550;
+  line-height: 1.5;
+}
+
+.purchasing-reconciliation .pcr-kpi-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+}
+
+.purchasing-reconciliation .pcr-kpi-main strong {
+  color: var(--pcr-heading);
+  font-size: clamp(23px, 2.3vw, 30px);
+  font-weight: 750;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.purchasing-reconciliation .pcr-kpi-ring {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  color: #23754a;
+}
+
+.purchasing-reconciliation
+.pcr-kpi-card[data-tone="amber"] .pcr-kpi-ring {
+  color: #b88a35;
+}
+
+.purchasing-reconciliation .pcr-kpi-card > small {
+  margin-top: auto;
+  color: var(--pcr-muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* ==========================================
+   ANALYTICS
+   ========================================== */
+
+.purchasing-reconciliation .pcr-analytics-grid {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.5fr)
+    minmax(0, 1fr);
+
+  align-items: stretch;
+  gap: 16px;
+  min-width: 0;
+}
+
+/* EMPTY STATE */
+
+.purchasing-reconciliation .pcr-chart-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  min-height: 220px;
+  padding: 20px 15px;
+  color: var(--pcr-muted);
+  text-align: center;
+}
+
+.purchasing-reconciliation .pcr-empty-icon {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+
+  border-radius: 50%;
+  background: #edf4ee;
+  color: #8ca594;
+}
+
+.purchasing-reconciliation .pcr-chart-empty strong {
+  color: #60796a;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.purchasing-reconciliation .pcr-chart-empty p {
+  max-width: 285px;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* RECEIPT TREND */
+
+.purchasing-reconciliation .pcr-trend-chart {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr);
+  gap: 12px;
+  padding-top: 15px;
+  min-width: 0;
+}
+
+.purchasing-reconciliation .pcr-chart-axis {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 190px;
+  padding-right: 4px;
+
+  color: var(--pcr-muted);
+  font-size: 10px;
+  text-align: right;
+}
+
+.purchasing-reconciliation .pcr-chart-plot {
+  position: relative;
+  min-width: 0;
+}
+
+.purchasing-reconciliation .pcr-chart-grid-lines {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 190px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.purchasing-reconciliation
+.pcr-chart-grid-lines span {
+  width: 100%;
+  border-top: 1px dashed #dfe9e2;
+}
+
+.purchasing-reconciliation .pcr-chart-columns {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  gap: 10px;
+}
+
+.purchasing-reconciliation .pcr-chart-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  flex: 1;
+  gap: 10px;
+  min-width: 0;
+}
+
+.purchasing-reconciliation .pcr-chart-track {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  height: 190px;
+}
+
+.purchasing-reconciliation .pcr-chart-bar {
+  position: relative;
+  width: 55%;
+  max-width: 38px;
+  border-radius: 5px 5px 0 0;
+  background: #32865b;
+}
+
+.purchasing-reconciliation .pcr-chart-bar > span {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding-bottom: 5px;
+
+  color: #365643;
+  font-size: 10px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.purchasing-reconciliation .pcr-chart-column small {
+  color: var(--pcr-muted);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.purchasing-reconciliation .pcr-chart-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--pcr-border);
+
+  color: var(--pcr-muted);
+  font-size: 11px;
+}
+
+.purchasing-reconciliation .pcr-chart-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.purchasing-reconciliation .pcr-chart-key i {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: #32865b;
+}
+
+/* DIRECT / HUB */
+
+.purchasing-reconciliation .pcr-method-chart {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 145px)
+    minmax(0, 1fr);
+
+  align-items: center;
+  gap: 18px;
+  min-height: 155px;
+}
+
+.purchasing-reconciliation .pcr-donut {
+  width: 145px;
+  max-width: 100%;
+  aspect-ratio: 1;
+}
+
+.purchasing-reconciliation .pcr-method-legend {
+  display: grid;
+  gap: 17px;
+}
+
+.purchasing-reconciliation
+.pcr-method-legend > div {
+  display: grid;
+  gap: 6px;
+}
+
+.purchasing-reconciliation
+.pcr-method-legend > div > span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--pcr-muted);
+  font-size: 12px;
+}
+
+.purchasing-reconciliation .pcr-method-legend i {
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.purchasing-reconciliation
+.pcr-method-legend i[data-method="direct"] {
+  background: #32865b;
+}
+
+.purchasing-reconciliation
+.pcr-method-legend i[data-method="hub"] {
+  background: #b8d6c1;
+}
+
+.purchasing-reconciliation
+.pcr-method-legend strong {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+
+  color: var(--pcr-heading);
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.purchasing-reconciliation
+.pcr-method-legend small {
+  color: var(--pcr-muted);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.purchasing-reconciliation .pcr-method-table {
+  width: 100%;
+  margin-top: 15px;
+  border-collapse: collapse;
+  border-top: 1px solid var(--pcr-border);
+}
+
+.purchasing-reconciliation
+.pcr-method-table :is(th, td) {
+  padding: 9px 4px;
+  border-bottom: 1px solid #edf1ee;
+  text-align: right;
+  font-size: 11.5px;
+}
+
+.purchasing-reconciliation .pcr-method-table th {
+  color: var(--pcr-muted);
+  font-weight: 600;
+}
+
+.purchasing-reconciliation
+.pcr-method-table :is(th, td):first-child {
+  text-align: left;
+}
+
+/* ==========================================
+   EXECUTION PROGRESS
+   ========================================== */
+
+.purchasing-reconciliation .pcr-progress-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap: 12px;
+}
+
+.purchasing-reconciliation .pcr-progress-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+  min-height: 125px;
+  padding: 15px;
+
+  border: 1px solid var(--status-border);
+  border-radius: 10px;
+  background: var(--status-bg);
+  color: var(--status-color);
+}
+
+.purchasing-reconciliation
+.pcr-progress-card[data-tone="pending"] {
+  --status-bg: #fff7ea;
+  --status-border: #f0e2c9;
+  --status-color: #a37528;
+  --icon-bg: #f8e9cb;
+}
+
+.purchasing-reconciliation
+.pcr-progress-card[data-tone="progress"] {
+  --status-bg: #f0f5fb;
+  --status-border: #dce7f3;
+  --status-color: #32618b;
+  --icon-bg: #e0eaf7;
+}
+
+.purchasing-reconciliation
+.pcr-progress-card[data-tone="completed"] {
+  --status-bg: #edf6ef;
+  --status-border: #d6e8dc;
+  --status-color: #23754a;
+  --icon-bg: #dceee1;
+}
+
+.purchasing-reconciliation
+.pcr-progress-card[data-tone="exception"] {
+  --status-bg: #fff1ee;
+  --status-border: #f0dad5;
+  --status-color: #ad4940;
+  --icon-bg: #f9e0db;
+}
+
+.purchasing-reconciliation .pcr-progress-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+
+  border-radius: 9px;
+  background: var(--icon-bg);
+}
+
+.purchasing-reconciliation .pcr-progress-card strong {
+  font-size: 29px;
+  line-height: 1.2;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+
+.purchasing-reconciliation .pcr-progress-card > span {
+  margin-top: auto;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.purchasing-reconciliation .pcr-progress-summary {
+  display: grid;
+  gap: 12px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid #e4ece6;
+}
+
+.purchasing-reconciliation
+:is(.pcr-progress-head, .pcr-progress-footer) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  color: var(--pcr-muted);
+  font-size: 12px;
+}
+
+.purchasing-reconciliation .pcr-progress-head strong {
+  color: var(--pcr-heading);
+  font-size: 22px;
+  font-weight: 750;
+}
+
+.purchasing-reconciliation .pcr-progress-bar {
+  display: flex;
+  width: 100%;
+  height: 10px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #e4ece6;
+}
+
+.purchasing-reconciliation .pcr-progress-bar > div {
+  flex-shrink: 0;
+}
+
+.purchasing-reconciliation
+.pcr-progress-bar [data-tone="pending"] {
+  background: #d5aa60;
+}
+
+.purchasing-reconciliation
+.pcr-progress-bar [data-tone="progress"] {
+  background: #739bc2;
+}
+
+.purchasing-reconciliation
+.pcr-progress-bar [data-tone="completed"] {
+  background: #32865b;
+}
+
+.purchasing-reconciliation
+.pcr-progress-bar [data-tone="exception"] {
+  background: #cd7267;
+}
+
+.purchasing-reconciliation
+.pcr-progress-bar [data-tone="other"] {
+  background: #a4b2a9;
+}
+
+.purchasing-reconciliation .pcr-empty-text {
+  padding: 16px;
+  margin: 14px 0 0;
+  border-radius: 8px;
+  background: #f4f8f5;
+  color: var(--pcr-muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+/* ==========================================
+   PLAN TABLE
+   ========================================== */
+
+.purchasing-reconciliation .pcr-table-scroll {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.purchasing-reconciliation .pcr-table {
+  width: 100%;
+  min-width: 820px;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+
+.purchasing-reconciliation .pcr-table th {
+  padding: 12px 14px;
+
+  background: #edf4ee;
+  border-bottom: 1px solid #dce7df;
+  color: #526e5d;
+
+  text-align: left;
+  font-size: 11.5px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.purchasing-reconciliation .pcr-table td {
+  padding: 15px 14px;
+  border-bottom: 1px solid #e4ece6;
+  color: var(--pcr-text);
+  vertical-align: middle;
+  font-variant-numeric: tabular-nums;
+}
+
+.purchasing-reconciliation .pcr-clickable-row {
+  cursor: pointer;
+}
+
+.purchasing-reconciliation
+.pcr-clickable-row:hover > td,
+
+.purchasing-reconciliation
+.pcr-clickable-row:focus-within > td {
+  background: #edf5ef;
+}
+
+.purchasing-reconciliation .pcr-plan-name {
+  display: inline-block;
+  color: #23754a;
   font-size: 13px;
   font-weight: 650;
   text-decoration: none;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .purchasing-reconciliation-back:hover {
-    text-decoration: underline;
-  }
+.purchasing-reconciliation .pcr-plan-code {
+  display: block;
+  margin-top: 5px;
+  color: var(--pcr-muted);
+  font-size: 11px;
 }
 
-.purchasing-reconciliation-panel {
-  padding: 20px;
-  border: 1px solid #dce8df;
-  border-radius: 12px;
-  background: #fff;
+.purchasing-reconciliation .pcr-provider {
+  display: grid;
+  gap: 4px;
+  max-width: 220px;
 }
 
-.purchasing-reconciliation-panel h2 {
-  margin: 0 0 10px;
-  color: #194b32;
+.purchasing-reconciliation .pcr-provider strong {
+  font-size: 12.5px;
+  font-weight: 650;
+}
+
+.purchasing-reconciliation .pcr-provider small {
+  color: var(--pcr-muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.purchasing-reconciliation
+.pcr-table :is(.pcr-number, .pcr-status-cell) {
+  text-align: center;
+  white-space: nowrap;
+}
+
+.purchasing-reconciliation
+.pcr-table th:nth-child(n+4) {
+  text-align: center;
+}
+
+/* ==========================================
+   STATUS BADGES
+   ========================================== */
+
+.purchasing-reconciliation .pcr-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  width: max-content;
+  padding: 5px 10px;
+  border-radius: 20px;
+
+  background: #eef2ef;
+  color: #60796a;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.purchasing-reconciliation .pcr-status i {
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.purchasing-reconciliation
+.pcr-status[data-status="AWAITING_EXECUTION"],
+
+.purchasing-reconciliation
+.pcr-status[data-status="PENDING_RECONCILIATION"] {
+  background: #fff4e2;
+  color: #986a25;
+}
+
+.purchasing-reconciliation
+.pcr-status[data-status="IN_PROGRESS"] {
+  background: #edf4fc;
+  color: #32618b;
+}
+
+.purchasing-reconciliation
+.pcr-status[data-status="COMPLETED"],
+
+.purchasing-reconciliation
+.pcr-status[data-status="RECONCILED"] {
+  background: #e7f2e9;
+  color: #23754a;
+}
+
+.purchasing-reconciliation
+.pcr-status[data-status="EXCEPTION"] {
+  background: #fcebe7;
+  color: #ad4940;
+}
+
+.purchasing-reconciliation
+.pcr-status[data-status="HISTORY"] {
+  background: #eef0f2;
+  color: #718096;
+}
+
+/* ==========================================
+   LOGISTICS REPORT
+   ========================================== */
+
+.purchasing-reconciliation .pcr-report-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.purchasing-reconciliation .pcr-report-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.purchasing-reconciliation .pcr-report-title h2 {
+  margin: 0;
+  color: var(--pcr-heading);
   font-size: 18px;
 }
 
-.purchasing-reconciliation-panel p {
-  color: #718475;
-  font-size: 13px;
+.purchasing-reconciliation .pcr-report-title p {
+  margin: 5px 0 0;
+  color: var(--pcr-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.purchasing-reconciliation .pcr-report-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.purchasing-reconciliation .pcr-report-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px 30px;
+
+  margin-top: 17px;
+  padding-top: 17px;
+  border-top: 1px solid var(--pcr-border);
+}
+
+.purchasing-reconciliation .pcr-report-meta > div {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  color: var(--pcr-muted);
+}
+
+.purchasing-reconciliation
+.pcr-report-meta > div > span {
+  display: grid;
+  gap: 5px;
+}
+
+.purchasing-reconciliation .pcr-report-meta small {
+  font-size: 11px;
+}
+
+.purchasing-reconciliation .pcr-report-meta strong {
+  color: var(--pcr-text);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.purchasing-reconciliation .pcr-report-meta .pcr-mode {
+  margin-left: auto;
+}
+
+.purchasing-reconciliation .pcr-report-kpis {
+  display: grid;
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap: 12px;
+}
+
+.purchasing-reconciliation .pcr-note {
+  margin: 0;
+  color: var(--pcr-muted);
+  font-size: 12px;
   line-height: 1.6;
 }
 
+/* ==========================================
+   DETAIL PAGE
+   ========================================== */
+
+.purchasing-reconciliation .pcr-detail-back {
+  justify-self: start;
+}
+
+.purchasing-reconciliation .pcr-detail-content {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.purchasing-reconciliation
+.pcr-detail-content .cp12-page-header {
+  display: none;
+}
+
+.purchasing-reconciliation .pcr-detail-content .cp12 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.purchasing-reconciliation
+.pcr-detail-content .cp12-panel {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 18px 20px;
+
+  border: 1px solid var(--pcr-border);
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: none;
+}
+
+.purchasing-reconciliation
+.pcr-detail-content .cp12-panel h2 {
+  color: var(--pcr-heading);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.purchasing-reconciliation
+.pcr-detail-content .cp12-panel h3 {
+  color: var(--pcr-heading);
+  font-size: 14px;
+}
+
+.purchasing-reconciliation
+.pcr-detail-content .cp12-scroll {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.purchasing-reconciliation
+.pcr-detail-content .cp12-scroll table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.purchasing-reconciliation
+.pcr-detail-content .cp12-scroll th {
+  padding: 12px;
+  background: #edf4ee;
+  color: #526e5d;
+  font-size: 11.5px;
+  font-weight: 650;
+}
+
+.purchasing-reconciliation
+.pcr-detail-content .cp12-scroll td {
+  padding: 12px;
+  border-bottom: 1px solid #e4ece6;
+  font-size: 12px;
+}
+
+/* ==========================================
+   LOADING / ERROR
+   ========================================== */
+
+.purchasing-reconciliation .pcr-loading {
+  padding: 20px;
+  border: 1px solid var(--pcr-border);
+  border-radius: 10px;
+  background: #ffffff;
+  color: var(--pcr-muted);
+}
+
+.purchasing-reconciliation .pcr-error {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  padding: 13px;
+  border: 1px solid #ead0ca;
+  border-radius: 9px;
+  background: #fff3f0;
+  color: #ad4940;
+}
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+
+@media (max-width: 1250px) {
+  .purchasing-reconciliation .pcr-kpi-grid {
+    grid-template-columns:
+      repeat(6, minmax(0, 1fr));
+  }
+
+  .purchasing-reconciliation
+  .pcr-kpi-grid > .pcr-kpi-card {
+    grid-column: span 2;
+  }
+
+  .purchasing-reconciliation
+  .pcr-kpi-grid > .pcr-kpi-card:nth-child(n+4) {
+    grid-column: span 3;
+  }
+}
+
+@media (max-width: 1050px) {
+  .purchasing-reconciliation .pcr-analytics-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .purchasing-reconciliation .pcr-method-chart {
+    grid-template-columns:
+      minmax(0, 115px)
+      minmax(0, 1fr);
+    gap: 12px;
+  }
+}
+
+@media (max-width: 850px) {
+  .purchasing-reconciliation .pcr-analytics-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .purchasing-reconciliation .pcr-report-kpis,
+
+  .purchasing-reconciliation .pcr-progress-grid,
+
+  .purchasing-reconciliation
+  .pcr-advanced-filters
+  :is(.rco-filter-grid, .cp12-filter-grid) {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .purchasing-reconciliation
+  .pcr-report-meta .pcr-mode {
+    margin-left: 0;
+  }
+}
+
 @media (max-width: 700px) {
-  .purchasing-reconciliation-header {
+  .purchasing-reconciliation {
+    gap: 14px;
+  }
+
+  .purchasing-reconciliation .pcr-page-header {
+    align-items: flex-start;
     flex-direction: column;
   }
 
-  .purchasing-reconciliation-panel {
+  .purchasing-reconciliation .pcr-tabs {
+    gap: 18px;
+  }
+
+  .purchasing-reconciliation .pcr-tab {
+    font-size: 12px;
+  }
+
+  .purchasing-reconciliation .pcr-kpi-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .purchasing-reconciliation
+  .pcr-kpi-grid > .pcr-kpi-card,
+
+  .purchasing-reconciliation
+  .pcr-kpi-grid > .pcr-kpi-card:nth-child(n+4) {
+    grid-column: span 1;
+  }
+
+  .purchasing-reconciliation
+  .pcr-kpi-grid > .pcr-kpi-card:nth-child(3) {
+    grid-column: 1 / -1;
+  }
+
+  .purchasing-reconciliation .pcr-kpi-card {
+    min-height: 145px;
+    padding: 13px;
+  }
+
+  .purchasing-reconciliation .pcr-panel,
+
+  .purchasing-reconciliation
+  .pcr-detail-content .cp12-panel {
     padding: 15px;
+  }
+
+  .purchasing-reconciliation .pcr-filter-actions {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .purchasing-reconciliation .pcr-filter-period {
+    width: 100%;
+  }
+
+  .purchasing-reconciliation
+  .pcr-filter-period select {
+    flex: 1;
+    width: auto;
+  }
+
+  .purchasing-reconciliation
+  .pcr-advanced-filters
+  :is(.rco-filter-grid, .cp12-filter-grid) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .purchasing-reconciliation .pcr-method-chart {
+    grid-template-columns:
+      minmax(0, 110px)
+      minmax(0, 1fr);
+  }
+
+  .purchasing-reconciliation .pcr-report-actions {
+    width: 100%;
+  }
+
+  .purchasing-reconciliation
+  .pcr-report-actions button {
+    flex: 1;
+    padding: 8px;
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .purchasing-reconciliation * {
+    transition: none;
+  }
+}
+
+/* ==========================================
+   PRINT / SAVE PDF
+   ========================================== */
+
+@media print {
+  .purchasing-reconciliation .pcr-page-header,
+  .purchasing-reconciliation .pcr-tabs,
+  .purchasing-reconciliation .pcr-filter-panel,
+  .purchasing-reconciliation .pcr-report-actions {
+    display: none !important;
+  }
+
+  .purchasing-reconciliation {
+    width: 100%;
+    background: #ffffff;
+    color: #111111;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .purchasing-reconciliation .pcr-kpi-card,
+  .purchasing-reconciliation .pcr-panel {
+    break-inside: avoid;
+    box-shadow: none;
+  }
+
+  .purchasing-reconciliation .pcr-report-kpis {
+    grid-template-columns:
+      repeat(4, minmax(0, 1fr));
+  }
+
+  .purchasing-reconciliation .pcr-table-scroll {
+    overflow: visible;
+  }
+
+  .purchasing-reconciliation .pcr-table {
+    min-width: 0;
+    font-size: 10px;
+  }
+
+  .purchasing-reconciliation
+  .pcr-table :is(th, td) {
+    padding: 7px 5px;
   }
 }

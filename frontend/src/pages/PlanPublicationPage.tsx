@@ -722,9 +722,12 @@ function PublicationList({
 
   // PURCHASING - LỊCH NHẬN HÀNG
 
+  // Show every live published plan; plans still awaiting the carrier
+  // are listed with their own status instead of being hidden.
   const plans = result.data.plans.filter(
     plan =>
-      plan.status === 'CONFIRMED' &&
+      (plan.status === 'CONFIRMED' ||
+        plan.status === 'AWAITING_TRANSPORT') &&
       Boolean(plan.published_at)
   )
 
@@ -958,6 +961,7 @@ function PublicationList({
                 <th scope="col">Điểm nhận</th>
                 <th scope="col">Khối lượng</th>
                 <th scope="col">Khung giờ nhận</th>
+                <th scope="col">Trạng thái</th>
               </tr>
             </thead>
 
@@ -1028,6 +1032,17 @@ function PublicationList({
                           : 'Chưa có khung giờ'}
                       </td>
 
+                      <td>
+                        <span
+                          className="pr-receipt-state"
+                          data-state={plan.status}
+                        >
+                          {plan.status === 'CONFIRMED'
+                            ? 'Đã xác nhận'
+                            : 'Chờ vận chuyển xác nhận'}
+                        </span>
+                      </td>
+
                     </tr>
                   )
                 }
@@ -1036,7 +1051,7 @@ function PublicationList({
               {!visibleRows.length && (
 
                 <tr>
-                  <td colSpan={6}>
+                  <td colSpan={7}>
 
                     <div className="pr-receipt-empty">
 
@@ -1068,7 +1083,7 @@ function PublicationList({
                       <p>
                         {plans.length
                           ? 'Hãy thay đổi bộ lọc hoặc từ khóa tìm kiếm.'
-                          : 'Lịch nhận hàng sẽ hiển thị khi kế hoạch đã được bàn giao và vận chuyển xác nhận.'}
+                          : 'Lịch nhận hàng sẽ hiển thị khi kế hoạch được công bố cho đơn vị vận chuyển.'}
                       </p>
 
                     </div>
@@ -2136,7 +2151,13 @@ function PublicationDetail({
           </section>
 
           <PublicationSchedule plan={plan} selected={selection?.id} />
-          <ExecutionPanel audience={audience} code={plan.code} selected={selection?.id} />
+          {audience === 'purchasing' ? (
+            <section className="pr-drawer-execution pr-receipt-execution">
+              <ExecutionPanel audience={audience} code={plan.code} selected={selection?.id} />
+            </section>
+          ) : (
+            <ExecutionPanel audience={audience} code={plan.code} selected={selection?.id} />
+          )}
         </>
       )}
     </main>

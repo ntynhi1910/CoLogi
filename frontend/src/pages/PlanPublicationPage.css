@@ -1152,7 +1152,7 @@ input::-webkit-calendar-picker-indicator {
 
 .pr-receipt-table {
   width: 100%;
-  min-width: 760px;
+  min-width: 940px;
   margin: 0;
   table-layout: fixed;
   border-spacing: 0;
@@ -1178,27 +1178,31 @@ input::-webkit-calendar-picker-indicator {
 }
 
 .pr-receipt-table th:nth-child(1) {
-  width: 16%;
+  width: 19%;
 }
 
 .pr-receipt-table th:nth-child(2) {
-  width: 16%;
+  width: 11%;
 }
 
 .pr-receipt-table th:nth-child(3) {
-  width: 17%;
+  width: 11%;
 }
 
 .pr-receipt-table th:nth-child(4) {
-  width: 16%;
+  width: 11%;
 }
 
 .pr-receipt-table th:nth-child(5) {
-  width: 15%;
+  width: 11%;
 }
 
 .pr-receipt-table th:nth-child(6) {
-  width: 20%;
+  width: 15%;
+}
+
+.pr-receipt-table th:nth-child(7) {
+  width: 22%;
 }
 
 /* TABLE BODY */
@@ -1266,6 +1270,35 @@ input::-webkit-calendar-picker-indicator {
 
 .pr-receipt-window {
   font-variant-numeric: tabular-nums;
+}
+
+.pr-receipt-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.pr-receipt-state::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.pr-receipt-state[data-state="CONFIRMED"] {
+  background: #e7f2e9;
+  color: #23754a;
+}
+
+.pr-receipt-state[data-state="AWAITING_TRANSPORT"] {
+  background: #fff4e2;
+  color: #986a25;
 }
 
 /* EMPTY STATE */

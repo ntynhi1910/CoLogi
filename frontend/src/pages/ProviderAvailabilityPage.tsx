@@ -25,6 +25,7 @@ import type {
 } from '../types/provider'
 
 import './ProviderAvailabilityPage.css'
+import TimePicker from '../components/TimePicker'
 
 /* =========================================
    TYPES
@@ -1228,35 +1229,35 @@ export default function ProviderAvailabilityPage() {
                 <label>
                   Giờ bắt đầu
 
-                  <input
-                    type="time"
-                    step={60}
+                  <TimePicker
                     value={form.start_time}
-                    onChange={(event) =>
+                    onChange={(value) =>
                       setForm((current) => ({
                         ...current,
-                        start_time: event.target.value,
+                        start_time: value,
                       }))
                     }
                     required
+                    title="Chọn giờ bắt đầu"
+                    ariaLabel="Giờ bắt đầu"
                   />
                 </label>
 
                 <label>
                   Giờ kết thúc
 
-                  <input
-                    type="time"
-                    step={60}
+                  <TimePicker
                     value={form.end_time}
                     min={form.start_time || undefined}
-                    onChange={(event) =>
+                    onChange={(value) =>
                       setForm((current) => ({
                         ...current,
-                        end_time: event.target.value,
+                        end_time: value,
                       }))
                     }
                     required
+                    title="Chọn giờ kết thúc"
+                    ariaLabel="Giờ kết thúc"
                   />
                 </label>
               </div>

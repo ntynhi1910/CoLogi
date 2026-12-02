@@ -10,6 +10,7 @@ import './dss/PlanDeliveryPage.css'
 import './PlanPublicationPage.css'
 import './ExecutionWorkspace.css'
 import './SupplierInventoryWorkspace.css'
+import TimePicker from '../components/TimePicker'
 
 type Audience = 'supplier' | 'provider' | 'purchasing' | 'manager'
 type ExecutionMode = 'COMMERCIAL_EXECUTION' | 'SIMULATION'
@@ -1788,7 +1789,7 @@ function ExecutionDetails({ audience, code, selected, mode, providerTripDetail =
       const clock_time = String(new FormData(event.currentTarget).get('clock_time') ?? '')
       if (clock_time) void approval.save(executionPath('manager', code, 'COMMERCIAL_EXECUTION', 'simulation/'), { clock_time }, query.reload)
     }}>
-      <label>Giờ bắt đầu mô phỏng<input name="clock_time" type="time" required /></label>
+      <label>Giờ bắt đầu mô phỏng<TimePicker name="clock_time" required title="Chọn giờ bắt đầu mô phỏng" ariaLabel="Giờ bắt đầu mô phỏng" /></label>
       <p>Mốc giờ áp dụng cho ngày {deliveryDate(plan.service_date)} của FinalPlan v{plan.version}. Có thể xác nhận và diễn tập ngay, không cần chờ đến ngày dịch vụ. Mốc giờ chỉ được xác nhận một lần cho phiên bản này.</p>
       <button className="dssr-primary-button" disabled={approval.busy}>Xác nhận diễn tập phiên bản này</button>
       <StateMessage error={approval.error} saved={approval.saved} />

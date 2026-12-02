@@ -16,6 +16,7 @@ import type {
   ProviderVehicleTypeCreateInput,
 } from '../types/provider'
 import './VehicleOffersPage.css'
+import TimePicker from '../components/TimePicker'
 
 type OfferFilter = 'ALL' | 'ACTIVE' | 'INACTIVE'
 
@@ -747,32 +748,26 @@ if (rateError) {
 <div className="provider-offers-form-grid">
   <label>
     <span>Giờ bắt đầu hoạt động</span>
-    <input
-      type="time"
-      step={60}
+    <TimePicker
       value={form.operating_start_time}
       max={form.operating_end_time || undefined}
-      onChange={(event) =>
-        updateForm(
-          'operating_start_time',
-          event.target.value
-        )
+      title="Chọn giờ bắt đầu"
+      ariaLabel="Giờ bắt đầu hoạt động"
+      onChange={(value) =>
+        updateForm('operating_start_time', value)
       }
     />
   </label>
 
   <label>
     <span>Giờ kết thúc hoạt động</span>
-    <input
-      type="time"
-      step={60}
+    <TimePicker
       value={form.operating_end_time}
       min={form.operating_start_time || undefined}
-      onChange={(event) =>
-        updateForm(
-          'operating_end_time',
-          event.target.value
-        )
+      title="Chọn giờ kết thúc"
+      ariaLabel="Giờ kết thúc hoạt động"
+      onChange={(value) =>
+        updateForm('operating_end_time', value)
       }
     />
   </label>

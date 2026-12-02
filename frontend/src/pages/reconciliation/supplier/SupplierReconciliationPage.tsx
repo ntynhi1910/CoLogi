@@ -1,19 +1,23 @@
 
 import { useCallback, useState } from 'react'
-import { Link, useParams, useSearchParams } from 'react-router-dom'
+import {
+  Link,
+  useNavigate,
+  useParams,
+  useSearchParams,
+} from 'react-router-dom'
 
 import { useAuth } from '../../../contexts/useAuth'
 import { apiRequest, getToken } from '../../../services/api/client'
 import { useDssQuery } from '../../../services/dss/useDssQuery'
+import { listPublications } from '../../../services/api/planPublication'
 import { deliveryDate, runTime } from '../../../components/dss/f1Display'
 
 import ReconciliationWorkspace from '../../ReconciliationWorkspace'
 
 import {
   ReconciliationFilters,
-  ReconciliationPlanList,
 } from '../components/ReconciliationOverviewSections'
-
 
 import './SupplierReconciliationPage.css'
 
@@ -73,6 +77,7 @@ type PlanSummary = {
   date: string
   status: string
   current: boolean
+  publication_status?: string
   template: string
   mode: string
 
@@ -300,6 +305,26 @@ function numeric(input: unknown): number | null {
   return Number.isFinite(result) ? result : null
 }
 
+/** Last `days` days ending today (Asia/Ho_Chi_Minh), as YYYY-MM-DD. */
+function lastDaysRange(days: number) {
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Ho_Chi_Minh',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).formatToParts(new Date())
+
+  const part = (type: string) =>
+    parts.find(item => item.type === type)?.value ?? ''
+
+  const to = `${part('year')}-${part('month')}-${part('day')}`
+  const start = new Date(to + 'T00:00:00Z')
+
+  start.setUTCDate(start.getUTCDate() - days + 1)
+
+  return { from: start.toISOString().slice(0, 10), to }
+}
+
 function formatValue(
   input: unknown,
   suffix = '',
@@ -312,6 +337,10 @@ function formatValue(
 }
 
 const statusLabels: Record<string, string> = {
+  HISTORY: 'Phiên bản lịch sử',
+  AWAITING_TRANSPORT: 'Chờ vận chuyển xác nhận',
+  DECLINED: 'Vận chuyển từ chối',
+  INACTIVE: 'Không còn hiệu lực',
   AWAITING_EXECUTION: 'Chờ thực hiện',
   IN_PROGRESS: 'Đang thực hiện',
   PENDING_RECONCILIATION: 'Chờ đối soát',
@@ -322,6 +351,19 @@ const statusLabels: Record<string, string> = {
   EVIDENCE_REQUESTED: 'Chờ bổ sung bằng chứng',
   RESOLVED: 'Đã xử lý',
   UNAVAILABLE: 'Chưa đối soát',
+}
+
+/**
+ * KPIs only count plans the carrier has confirmed (`current`).
+ * Non-current plans are labelled by why they are excluded,
+ * not all as "history".
+ */
+function planDisplayStatus(plan: PlanSummary) {
+  if (plan.current) return plan.status
+  if (plan.publication_status === 'SUPERSEDED') return 'HISTORY'
+  if (plan.publication_status === 'AWAITING_TRANSPORT') return 'AWAITING_TRANSPORT'
+  if (plan.publication_status === 'DECLINED') return 'DECLINED'
+  return plan.publication_status ? 'INACTIVE' : 'HISTORY'
 }
 
 function methodName(template: string) {
@@ -873,6 +915,160 @@ function PlanTable({
 }
 
 /* ==========================================
+   SUPPLIER - RECONCILIATION LIST
+   ========================================== */
+
+function SupplierReconciliationList({
+  plans,
+  mode,
+}: {
+  plans: PlanSummary[]
+  mode: string
+}) {
+  const navigate = useNavigate()
+  const [params] = useSearchParams()
+
+  function detailPath(plan: PlanSummary) {
+    const nextParams = new URLSearchParams(params)
+
+    nextParams.set('tab', 'goods')
+    nextParams.set('mode', mode)
+
+    return (
+      `/supplier/reconciliation/${encodeURIComponent(plan.code)}` +
+      `?${nextParams.toString()}`
+    )
+  }
+
+  return (
+    <section className="sr-panel sr-reconciliation-list">
+      <div className="sr-panel-heading">
+        <div>
+          <h2>Danh sách đối soát giao nhận</h2>
+
+          <p>
+            Chọn kế hoạch để xem kết quả giao nhận,
+            kiểm nhận và bằng chứng đối soát.
+          </p>
+        </div>
+
+        <span className="sr-subtle-label">
+          {plans.length} kế hoạch
+        </span>
+      </div>
+
+      <div className="sr-table-scroll">
+        <table className="sr-table sr-reconciliation-table">
+          <thead>
+            <tr>
+              <th scope="col">Phương án</th>
+              <th scope="col">Ngày giao</th>
+              <th scope="col">Vận chuyển</th>
+              <th scope="col">Nhu cầu</th>
+              <th scope="col">Kế hoạch</th>
+              <th scope="col">Đã nhận</th>
+              <th scope="col">Trạng thái</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            {plans.map(plan => (
+              <tr
+                key={plan.code}
+                className="sr-clickable-row"
+                onClick={event => {
+                  if (
+                    event.target instanceof Element &&
+                    event.target.closest('a')
+                  ) {
+                    return
+                  }
+
+                  navigate(detailPath(plan))
+                }}
+              >
+                <td>
+                  <Link
+                    to={detailPath(plan)}
+                    className="sr-row-plan-link"
+                    aria-label={
+                      `Xem chi tiết kế hoạch ${plan.code}`
+                    }
+                  >
+                    {methodName(plan.template)}
+                  </Link>
+
+                  <span
+                    className="sr-plan-code"
+                    title={plan.code}
+                  >
+                    {plan.code.slice(0, 8)}…
+                    {' · '}
+                    v{plan.version}
+                  </span>
+                </td>
+
+                <td>
+                  {deliveryDate(plan.date)}
+                </td>
+
+                <td>
+                  <div className="sr-provider-cell">
+                    <strong>
+                      {plan.provider.code || '—'}
+                    </strong>
+
+                    {plan.provider.name && (
+                      <small title={plan.provider.name}>
+                        {plan.provider.name}
+                      </small>
+                    )}
+                  </div>
+                </td>
+
+                <td className="sr-number-cell">
+                  {formatValue(plan.demands)}
+                </td>
+
+                <td className="sr-number-cell">
+                  {formatValue(plan.planned_kg, ' kg')}
+                </td>
+
+                <td className="sr-number-cell">
+                  {formatValue(plan.received_kg, ' kg')}
+                </td>
+
+                <td>
+                  <StatusBadge status={planDisplayStatus(plan)} />
+                </td>
+              </tr>
+            ))}
+
+            {plans.length === 0 && (
+              <tr>
+                <td colSpan={7}>
+                  <div className="sr-table-empty">
+                    <Icon name="clipboard" size={28} />
+
+                    <strong>
+                      Chưa có kế hoạch phù hợp
+                    </strong>
+
+                    <span>
+                      Thử thay đổi hoặc đặt lại bộ lọc.
+                    </span>
+                  </div>
+                </td>
+              </tr>
+            )}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  )
+}
+
+/* ==========================================
    SUPPLIER - PLAN EXECUTION PROGRESS
    ========================================== */
 
@@ -1100,6 +1296,15 @@ function SupplierPerformance({
   mode: string
 }) {
   const kpis = overview.kpis
+  const excluded = overview.plans.filter(plan => !plan.current)
+  const awaitingTransport = excluded.filter(
+    plan => plan.publication_status === 'AWAITING_TRANSPORT',
+  )
+  const awaitingDemands = awaitingTransport.reduce(
+    (sum, plan) => sum + plan.demands,
+    0,
+  )
+  const otherExcluded = excluded.length - awaitingTransport.length
   return (
     <div className="sr-performance">
       <div className="sr-section-heading">
@@ -1152,6 +1357,24 @@ function SupplierPerformance({
           percentage
         />
       </div>
+
+      {excluded.length > 0 && (
+        <p className="sr-kpi-scope-note" role="note">
+          Chỉ số chỉ tính kế hoạch đã được đơn vị vận chuyển xác nhận
+          ({formatValue(kpis.final_plans)}/{formatValue(overview.plans.length)} kế hoạch trong danh sách).
+          {awaitingTransport.length > 0 && (
+            <>
+              {' '}Chưa tính <b>{awaitingTransport.length} kế hoạch</b>
+              {' '}({awaitingDemands} nhu cầu) đang chờ vận chuyển xác nhận.
+            </>
+          )}
+          {otherExcluded > 0 && (
+            <>
+              {' '}{otherExcluded} kế hoạch khác là phiên bản cũ hoặc không còn hiệu lực.
+            </>
+          )}
+        </p>
+      )}
 
       <div className="sr-analytics-grid">
         <ShipmentTrend trends={overview.trends} />
@@ -1366,7 +1589,31 @@ function SupplierOverview() {
     ),
   )
 
-  const overview = query.data
+  // Publication status (awaiting carrier / confirmed / superseded) comes from
+  // the existing publication API, so non-current plans get the right label.
+  const publications = useDssQuery(
+    useCallback(() => listPublications('supplier'), []),
+  )
+  const publicationStatus = new Map(
+    (publications.data?.plans ?? []).map(plan => [plan.code, plan.status]),
+  )
+
+  const overview = query.data && {
+    ...query.data,
+    plans: query.data.plans.map(plan => ({
+      ...plan,
+      publication_status:
+        plan.publication_status ?? publicationStatus.get(plan.code),
+    })),
+  }
+
+  // Keep the filter panel mounted while a new filter reloads data,
+  // otherwise the date inputs disappear mid-edit.
+  const [facets, setFacets] = useState<Overview['facets'] | null>(null)
+
+  if (overview && overview.facets !== facets) {
+    setFacets(overview.facets)
+  }
 
   const tabs: {
     key: Tab
@@ -1425,33 +1672,10 @@ function SupplierOverview() {
 
       if (!Number.isFinite(days) || days < 1) return
 
-      const now = new Date()
+      const range = lastDaysRange(days)
 
-      const today = new Intl.DateTimeFormat('en-CA', {
-        timeZone: 'Asia/Ho_Chi_Minh',
-        year: 'numeric',
-        month: '2-digit',
-        day: '2-digit',
-      }).formatToParts(now)
-
-      const part = (type: string) =>
-        today.find(item => item.type === type)?.value ?? ''
-
-      const end =
-        `${part('year')}-${part('month')}-${part('day')}`
-
-      const start = new Date(end + 'T00:00:00Z')
-
-      start.setUTCDate(
-        start.getUTCDate() - days + 1,
-      )
-
-      updated.set(
-        'from_date',
-        start.toISOString().slice(0, 10),
-      )
-
-      updated.set('to_date', end)
+      updated.set('from_date', range.from)
+      updated.set('to_date', range.to)
     }
 
     setParams(updated)
@@ -1499,6 +1723,14 @@ function SupplierOverview() {
 
   const fromDate = params.get('from_date') ?? ''
   const toDate = params.get('to_date') ?? ''
+
+  // Show the preset the user picked instead of always "custom".
+  const period = !fromDate && !toDate
+    ? 'all'
+    : (['7', '30'] as const).find(days => {
+        const range = lastDaysRange(Number(days))
+        return range.from === fromDate && range.to === toDate
+      }) ?? 'custom'
 
   const activeFilterCount = Array.from(
     params.keys(),
@@ -1555,11 +1787,7 @@ function SupplierOverview() {
 
             <select
               aria-label="Khoảng thời gian"
-              value={
-                fromDate || toDate
-                  ? 'custom'
-                  : 'all'
-              }
+              value={period}
               onChange={event =>
                 selectPeriod(event.target.value)
               }
@@ -1583,7 +1811,14 @@ function SupplierOverview() {
           </div>
 
           {(fromDate || toDate) && (
-            <span className="sr-filter-date">
+            <button
+              type="button"
+              className="sr-filter-date"
+              title="Chỉnh khoảng ngày"
+              aria-controls="sr-advanced-filters"
+              aria-expanded={filterOpen}
+              onClick={() => setFilterOpen(true)}
+            >
               {fromDate
                 ? deliveryDate(fromDate)
                 : 'Đầu kỳ'}
@@ -1593,7 +1828,7 @@ function SupplierOverview() {
               {toDate
                 ? deliveryDate(toDate)
                 : 'Cuối kỳ'}
-            </span>
+            </button>
           )}
 
           <div className="sr-filter-actions">
@@ -1636,7 +1871,7 @@ function SupplierOverview() {
           </div>
         </div>
 
-        {overview && (
+        {facets && (
           <div
             id="sr-advanced-filters"
             className="sr-advanced-filters"
@@ -1645,7 +1880,7 @@ function SupplierOverview() {
             <ReconciliationFilters
               audience="supplier"
               params={params}
-              facets={overview.facets}
+              facets={facets}
               onFilter={filter}
               onReset={resetFilters}
             />
@@ -1690,14 +1925,10 @@ function SupplierOverview() {
           )}
 
           {tab === 'reconciliation' && (
-            <div className="sr-reconciliation-content">
-              <ReconciliationPlanList
-                audience="supplier"
-                tab={rawTab ?? 'reconciliation'}
-                mode={mode}
-                plans={overview.plans}
-              />
-            </div>
+            <SupplierReconciliationList
+              plans={overview.plans}
+              mode={mode}
+            />
           )}
 
           {tab === 'reports' && (
@@ -1719,6 +1950,62 @@ function SupplierOverview() {
   )
 }
 
+
+/* ==========================================
+   SUPPLIER - RECONCILIATION DETAIL
+   ========================================== */
+
+function SupplierReconciliationDetail() {
+  const [params] = useSearchParams()
+
+  const backParams = new URLSearchParams(params)
+
+  backParams.set('tab', 'goods')
+
+  return (
+    <div className="supplier-reconciliation sr-detail-page">
+      <Link
+        className="sr-detail-back"
+        to={
+          '/supplier/reconciliation?' +
+          backParams.toString()
+        }
+      >
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M20 12H4M10 6l-6 6 6 6" />
+        </svg>
+
+        Quay lại đối soát giao nhận
+      </Link>
+
+      <header className="sr-page-header">
+        <div>
+          <h1>Chi tiết đối soát giao nhận</h1>
+
+          <p>
+            Kiểm tra kết quả cung ứng, tiến độ
+            và xử lý chênh lệch giao nhận.
+          </p>
+        </div>
+      </header>
+
+      <div className="sr-detail-content">
+        <ReconciliationWorkspace audience="supplier" />
+      </div>
+    </div>
+  )
+}
+
 /* ==========================================
    PAGE ENTRY
    ========================================== */
@@ -1726,14 +2013,11 @@ function SupplierOverview() {
 export default function SupplierReconciliationPage() {
   const { code } = useParams()
 
-  // Giữ nguyên toàn bộ nghiệp vụ của trang
-  // đối soát chi tiết FinalPlan.
   if (code) {
     return (
-      <ReconciliationWorkspace audience="supplier" />
+      <SupplierReconciliationDetail key={code} />
     )
   }
 
-  // Trang tổng quan Supplier độc lập.
   return <SupplierOverview />
 }

@@ -19,6 +19,7 @@ import type {
   Outlet,
   Supplier,
 } from '../types/demand'
+import TimePicker from '../components/TimePicker'
 import './DemandFormPage.css'
 
 interface ItemRow {
@@ -86,164 +87,21 @@ function TimePickerField({
   startTime,
   onChange,
 }: TimePickerFieldProps) {
-  const [isOpen, setIsOpen] = useState(false)
-  const [selectedHour, setSelectedHour] = useState('08')
-  const [selectedMinute, setSelectedMinute] = useState('00')
-  const [timeError, setTimeError] = useState('')
-
-  const hours = Array.from({ length: 24 }, (_, index) =>
-    String(index).padStart(2, '0')
-  )
-
-  const minutes = Array.from({ length: 60 }, (_, index) =>
-    String(index).padStart(2, '0')
-  )
-
-  function togglePicker() {
-    if (!isOpen) {
-      // Start the wheel at the current value each time the picker opens
-      const [hour = '08', minute = '00'] = value
-        ? value.split(':')
-        : []
-
-      setSelectedHour(hour)
-      setSelectedMinute(minute)
-    }
-    setIsOpen(!isOpen)
-  }
-
-  useEffect(() => {
-    if (!timeError) return
-
-    const timeoutId = window.setTimeout(() => {
-      setTimeError('')
-    }, 3000)
-
-    return () => window.clearTimeout(timeoutId)
-  }, [timeError])
-
-  function confirmTime() {
-    const selectedTime = `${selectedHour}:${selectedMinute}`
-
-    // Kiểm tra giờ kết thúc phải sau giờ bắt đầu
-    if (label === 'Giờ kết thúc nhận') {
-      if (!startTime) {
-        setTimeError('Vui lòng chọn giờ bắt đầu nhận trước.')
-        return
-      }
-
-      if (selectedTime <= startTime) {
-        setTimeError('Giờ kết thúc phải sau giờ bắt đầu nhận.')
-        return
-      }
-    }
-
-    // Nếu hợp lệ thì xóa cảnh báo và xác nhận giờ
-    setTimeError('')
-    onChange(selectedTime)
-    setIsOpen(false)
-  }
+  const isEnd = startTime !== undefined
 
   return (
-    <div className={`demand-field demand-time-field ${isOpen ? 'is-open' : ''}`}>
+    <div className="demand-field demand-time-field">
       <span>{label}</span>
-
-      <button
-        type="button"
-        className="demand-time-trigger"
-        onClick={togglePicker}
-        aria-expanded={isOpen}
-        aria-label={`${label}: ${value || 'Chưa chọn giờ'}`}
-      >
-        <span className={value ? 'has-time' : 'time-placeholder'}>
-          {value || '--:--'}
-        </span>
-        <span className="demand-time-icon" aria-hidden="true">
-          ◷
-        </span>
-      </button>
-
-      {isOpen && (
-        <div className="demand-time-picker">
-          <div className="demand-time-picker-heading">
-            <strong>Chọn giờ nhận</strong>
-            <span>Định dạng 24 giờ</span>
-          </div>
-
-          <div className="demand-time-preview">
-            {selectedHour}:{selectedMinute}
-          </div>
-
-          <div className="demand-time-columns">
-            <div className="demand-time-column">
-              <span className="demand-time-column-label">GIỜ</span>
-
-              <div className="demand-time-scroll">
-                {hours.map((hour) => (
-                  <button
-                    type="button"
-                    key={hour}
-                    className={
-                      selectedHour === hour
-                        ? 'demand-time-option selected'
-                        : 'demand-time-option'
-                    }
-                    onClick={() => setSelectedHour(hour)}
-                    aria-pressed={selectedHour === hour}
-                  >
-                    {hour}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="demand-time-column">
-              <span className="demand-time-column-label">PHÚT</span>
-
-              <div className="demand-time-scroll">
-                {minutes.map((minute) => (
-                  <button
-                    type="button"
-                    key={minute}
-                    className={
-                      selectedMinute === minute
-                        ? 'demand-time-option selected'
-                        : 'demand-time-option'
-                    }
-                    onClick={() => setSelectedMinute(minute)}
-                    aria-pressed={selectedMinute === minute}
-                  >
-                    {minute}
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          <div className="demand-time-picker-actions">
-            <button
-              type="button"
-              className="demand-time-cancel"
-              onClick={() => setIsOpen(false)}
-            >
-              Hủy
-            </button>
-
-            <button
-              type="button"
-              className="demand-time-confirm"
-              onClick={confirmTime}
-            >
-              Xác nhận
-            </button>
-          </div>
-        </div>
-      )}
-      {timeError && (
-          <div className="demand-time-error" role="alert">
-            {timeError}
-          </div>
-        )}
+      <TimePicker
+        value={value}
+        onChange={onChange}
+        title="Chọn giờ nhận"
+        ariaLabel={label}
+        min={isEnd ? startTime : undefined}
+        strict={isEnd}
+        missingMinMessage={isEnd ? 'Vui lòng chọn giờ bắt đầu nhận trước.' : undefined}
+        minMessage="Giờ kết thúc phải sau giờ bắt đầu nhận."
+      />
     </div>
   )
 }

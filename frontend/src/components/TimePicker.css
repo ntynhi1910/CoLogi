@@ -1,0 +1,314 @@
+/* Shared 24-hour time picker (see TimePicker.tsx).
+   Selectors are prefixed with .ct-time so page rules such as
+   "label span" or "label input" don't restyle the parts. */
+
+.ct-time {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  text-align: left;
+}
+
+.ct-time.is-open {
+  z-index: 30;
+}
+
+/* Trigger */
+
+.ct-time .ct-time-trigger {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 12px;
+  border: 1px solid var(--color-border, #d9e1ec);
+  border-radius: 9px;
+  background: var(--color-surface, #fff);
+  box-shadow: none;
+  color: var(--color-text, #172033);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 450;
+  text-align: left;
+  text-transform: none;
+  cursor: pointer;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.ct-time .ct-time-trigger[aria-expanded="true"] {
+  border-color: var(--color-primary, #123C1B);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ct-time .ct-time-trigger:hover:not(:disabled) {
+    border-color: var(--color-primary, #123C1B);
+  }
+}
+
+.ct-time .ct-time-trigger:focus-visible {
+  outline: none;
+  border-color: var(--color-primary, #123C1B);
+  box-shadow: 0 0 0 3px rgb(18 60 27 / 10%);
+}
+
+.ct-time .ct-time-trigger:disabled {
+  background: #f3f5f4;
+  color: #8a978f;
+  cursor: not-allowed;
+}
+
+.ct-time .ct-time-placeholder,
+.ct-time .ct-time-value {
+  display: inline;
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 1px;
+  text-transform: none;
+}
+
+.ct-time .ct-time-placeholder {
+  color: #94a3b8;
+}
+
+.ct-time .ct-time-value {
+  color: var(--color-text, #172033);
+}
+
+.ct-time .ct-time-icon {
+  flex-shrink: 0;
+  width: 21px;
+  height: 21px;
+  color: var(--color-primary, #123C1B);
+}
+
+/* Hidden input that carries name/required for forms */
+
+.ct-time .ct-time-native {
+  position: absolute !important;
+  bottom: 0 !important;
+  left: 50% !important;
+  width: 1px !important;
+  height: 1px !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Popup */
+
+.ct-time .ct-time-picker {
+  box-sizing: border-box;
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 8px);
+  left: 0;
+  width: min(100%, 340px);
+  min-width: 280px;
+  padding: 16px;
+  border: 1px solid var(--color-border, #e2e8f0);
+  border-radius: 13px;
+  background: var(--color-surface, #fff);
+  box-shadow: 0 12px 35px rgb(15 23 42 / 14%);
+  color: var(--color-text, #172033);
+  font-weight: 450;
+  text-transform: none;
+  letter-spacing: normal;
+  cursor: default;
+}
+
+.ct-time .ct-time-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ct-time .ct-time-heading strong {
+  display: block;
+  margin: 0;
+  color: var(--color-text, #172033);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.ct-time .ct-time-heading span {
+  display: block;
+  margin: 0;
+  color: var(--color-text-secondary, #64748b);
+  font-size: 0.76rem;
+  font-weight: 450;
+}
+
+.ct-time .ct-time-preview {
+  margin: 14px 0;
+  padding: 12px;
+  border-radius: 9px;
+  background: #edf5ef;
+  color: var(--color-primary, #123C1B);
+  font-size: 1.7rem;
+  font-weight: 750;
+  line-height: 1.2;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 2px;
+}
+
+.ct-time .ct-time-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.ct-time .ct-time-column {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ct-time .ct-time-column-label {
+  display: block;
+  margin: 0;
+  color: var(--color-text-secondary, #64748b);
+  font-size: 0.7rem;
+  font-weight: 750;
+  text-align: center;
+  letter-spacing: 1px;
+}
+
+.ct-time .ct-time-scroll {
+  box-sizing: border-box;
+  position: relative;
+  height: 190px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-snap-type: y proximity;
+  padding: 5px;
+  border: 1px solid var(--color-border, #e2e8f0);
+  border-radius: 9px;
+  background: var(--color-background, #fafbfd);
+}
+
+.ct-time .ct-time-option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 34px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--color-text, #172033);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  scroll-snap-align: center;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ct-time .ct-time-option:hover {
+    background: #edf5ef;
+  }
+}
+
+.ct-time .ct-time-option.selected {
+  background: var(--color-primary, #123C1B);
+  color: #fff;
+  font-weight: 750;
+}
+
+.ct-time .ct-time-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-border, #e2e8f0);
+}
+
+.ct-time .ct-time-cancel,
+.ct-time .ct-time-confirm {
+  width: auto;
+  min-height: 36px;
+  margin: 0;
+  padding: 0 13px;
+  border-radius: 7px;
+  box-shadow: none;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.ct-time .ct-time-cancel {
+  border: 1px solid var(--color-border, #e2e8f0);
+  background: #fff;
+  color: var(--color-text, #172033);
+}
+
+.ct-time .ct-time-confirm {
+  border: 1px solid var(--color-primary, #123C1B);
+  background: var(--color-primary, #123C1B);
+  color: #fff;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ct-time .ct-time-confirm:hover {
+    filter: brightness(1.1);
+  }
+}
+
+/* Validation message */
+
+.ct-time .ct-time-error {
+  margin-top: 8px;
+  padding: 9px 12px;
+  border: 1px solid #f3c5c5;
+  border-radius: 8px;
+  background: #fff1f1;
+  color: #c03939;
+  font-size: 0.78rem;
+  font-weight: 550;
+  line-height: 1.45;
+  animation: ct-time-error-appear 0.2s ease;
+}
+
+@keyframes ct-time-error-appear {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 420px) {
+  .ct-time .ct-time-picker {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ct-time .ct-time-error {
+    animation: none;
+  }
+}

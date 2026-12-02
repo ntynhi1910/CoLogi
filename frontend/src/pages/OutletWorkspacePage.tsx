@@ -15,6 +15,7 @@ import { useAuth } from '../contexts/useAuth'
 import './dss/DSSRunDetailPage.css'
 import './dss/PlanDeliveryPage.css'
 import './OutletWorkspacePage.css'
+import TimePicker from '../components/TimePicker'
 
 // Giữ nguyên các interface/types từ hệ thống CoLogi
 type Outlet = {
@@ -1341,26 +1342,28 @@ function OutletForm({
             <label>
               Giờ bắt đầu
 
-              <input
+              <TimePicker
                 name="start_time"
-                type="time"
                 required
                 defaultValue={
                   editor.row?.start_time.slice(0, 5)
                 }
+                title="Chọn giờ bắt đầu"
+                ariaLabel="Giờ bắt đầu"
               />
             </label>
 
             <label>
               Giờ kết thúc
 
-              <input
+              <TimePicker
                 name="end_time"
-                type="time"
                 required
                 defaultValue={
                   editor.row?.end_time.slice(0, 5)
                 }
+                title="Chọn giờ kết thúc"
+                ariaLabel="Giờ kết thúc"
               />
             </label>
 

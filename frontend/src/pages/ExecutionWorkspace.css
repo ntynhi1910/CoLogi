@@ -1182,6 +1182,42 @@
   }
 }
 
+/* Purchasing receipt detail page: same look as the drawer,
+   laid out for full page width. */
+
+.pr-receipt-execution {
+  box-sizing: border-box;
+  padding: 22px 24px;
+  border: 1px solid #dce7df;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(24, 59, 41, 0.05);
+}
+
+.pr-receipt-execution .execution-timeline > details {
+  background: #fbfdfb;
+}
+
+@media (min-width: 760px) {
+  .pr-receipt-execution .pr-execution-action-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pr-receipt-execution .execution-plan-facts {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .pr-receipt-execution .pr-execution-form {
+    max-width: 880px;
+  }
+}
+
+@media (max-width: 480px) {
+  .pr-receipt-execution {
+    padding: 16px;
+  }
+}
+
 /* ==========================================
    PURCHASING - ĐIỀU KIỆN KIỂM NHẬN
    ========================================== */

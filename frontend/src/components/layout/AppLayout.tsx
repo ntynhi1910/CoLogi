@@ -148,20 +148,47 @@ function stepHref(code: DssStepCode, runId?: string, optionId?: string) {
   return `/dss/runs/${runId}/options/${optionId}/${code.toLowerCase()}`
 }
 
+
 function performanceLink(roles: BusinessRole[]): MenuLink {
-  const root = roles.includes('MANAGER') ? '/dss/reconciliation'
-    : roles.includes('TRANSPORT_PROVIDER') ? '/provider/reconciliation'
-      : roles.includes('PURCHASING_STAFF') ? '/purchasing/reconciliation' : '/supplier/reconciliation'
-  const label = roles.includes('MANAGER') ? 'Hiệu suất logistics'
-    : roles.includes('TRANSPORT_PROVIDER') ? 'Hiệu suất vận chuyển'
-      : roles.includes('SUPPLIER') ? 'Hiệu suất cung ứng' : 'Hiệu suất giao nhận'
+  const root = roles.includes('MANAGER')
+    ? '/dss/reconciliation'
+    : roles.includes('TRANSPORT_PROVIDER')
+      ? '/provider/reconciliation'
+      : roles.includes('PURCHASING_STAFF')
+        ? '/purchasing/reconciliation'
+        : '/supplier/reconciliation'
+
+  const label = roles.includes('MANAGER')
+    ? 'Hiệu suất logistics'
+    : roles.includes('TRANSPORT_PROVIDER')
+      ? 'Hiệu suất vận chuyển'
+      : roles.includes('SUPPLIER')
+        ? 'Hiệu suất cung ứng'
+        : 'Hiệu suất giao nhận'
+
   return {
     path: `${root}?tab=performance`,
     label,
     hint: 'KPI, đối soát và chi phí thực tế',
     icon: 'chart',
-    isActive: (pathname, search) => pathname === root
-      && (new URLSearchParams(search).get('tab') ?? 'performance') === 'performance',
+
+    isActive: (pathname, search) => {
+      if (
+        root === '/supplier/reconciliation' ||
+        root === '/purchasing/reconciliation'
+      ) {
+        return (
+          pathname === root ||
+          pathname.startsWith(`${root}/`)
+        )
+      }
+
+      return (
+        pathname === root &&
+        (new URLSearchParams(search).get('tab') ??
+          'performance') === 'performance'
+      )
+    },
   }
 }
 
