@@ -2,15 +2,27 @@
 
 CoLogi hỗ trợ lập kế hoạch gom nhu cầu giữa nhà cung cấp, điểm nhận và đơn vị vận chuyển. Bản `v1.0.0` chứa Django REST Framework, React/Vite, PostgreSQL 17 và bản sao phát hành từ database CoLogi đã triển khai.
 
+
+## Bản bàn giao giảng viên — 03/12/2026
+
+- Giữ nguyên 17 tài khoản, mật khẩu và phân quyền.
+- Sử dụng database snapshot cập nhật ngày 03/12/2026.
+- Đã kiểm thử phục hồi database, Bootstrap và triển khai Docker độc lập.
+- Đã kiểm thử đăng nhập và Dashboard của cả bốn vai trò.
+- Có FinalPlan 1.900 kg, Run #57, nhóm #44, chi phí 464.100 VNĐ, đã được TP001 xác nhận.
+- Chưa kiểm thử toàn bộ chức năng nghiệp vụ.
+- Mã nguồn và dữ liệu demo được phát hành qua GitHub Public.
+- Mật khẩu demo được cung cấp trong file TXT gửi giảng viên. Không công khai file `.env`.
+
 ## Cài đặt cục bộ
 
 Cần Docker với Compose v2. Tạo cấu hình `.env` trên máy cài đặt bằng `./setup.sh` (Linux/macOS) hoặc `./setup.ps1` (PowerShell). Script tạo bốn giá trị bí mật riêng và chạy `docker compose up -d --build --wait`. Nếu đã thiết lập `.env`, có thể chạy lệnh Compose trực tiếp.
 
-Mở [CoLogi](http://127.0.0.1:15173). Cổng này có thể đổi bằng `COLOGI_FRONTEND_PORT`. PostgreSQL và Django chỉ kết nối trong mạng Docker. Xem [tài khoản demo](DEMO_ACCOUNTS.md) và dùng `COLOGI_DEMO_PASSWORD` trong `.env` của bản cài. `admin@cologi.local` giữ quyền quản trị kỹ thuật của tài khoản demo gốc. Bản cài được thiết kế cho chạy cục bộ.
+Mở [CoLogi](http://127.0.0.1:15173). Cổng này có thể đổi bằng `COLOGI_FRONTEND_PORT`. PostgreSQL và Django chỉ kết nối trong mạng Docker. Xem [tài khoản demo](DEMO_ACCOUNTS.md) và sử dụng mật khẩu hiện tại được nhóm cung cấp riêng cho giảng viên. Bản bàn giao ngày 03/12/2026 giữ nguyên thông tin xác thực của 17 tài khoản. `admin@cologi.local` giữ quyền quản trị kỹ thuật của tài khoản demo gốc. Bản cài được thiết kế cho chạy cục bộ.
 
 ### GitHub Codespaces
 
-Mở **Code → Codespaces → Create codespace**. `.devcontainer` chạy setup khi môi trường khởi động. Trong **Ports**, mở frontend `15173` hoặc backend `18000` và giữ cả hai ở trạng thái **Private**. PostgreSQL `5432` chỉ có trong mạng Compose. Volume được giữ khi dừng và mở lại cùng Codespace.
+Mở **Code → Codespaces → Create codespace**. `.devcontainer` chạy setup khi môi trường khởi động. Trong **Ports**, mở frontend `15173` để sử dụng hệ thống và giữ cả hai ở trạng thái **Private**. PostgreSQL `5432` chỉ có trong mạng Compose. Volume được giữ khi dừng và mở lại cùng Codespace.
 
 Kiểm tra `docker compose ps`, sau đó mở `/api/health/ready/` qua frontend và đăng nhập bằng một tài khoản trong `DEMO_ACCOUNTS.md`. Nghiệm thu restart bằng cách tạo một bản ghi thử trong Codespace, chạy `docker compose restart` và kiểm tra bản ghi vẫn còn.
 

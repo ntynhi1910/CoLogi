@@ -236,8 +236,8 @@
   ],
   "tables": {
     "audit_logs": {
-      "rows": 251,
-      "sha256": "cccd815f3d6a3ac0cc6cad1dae93636ee77eabb0c74f6d9820f74045704f4520"
+      "rows": 290,
+      "sha256": "45852894b1ab4af9ddfc0df67d2f378e8c1423ffa229b22f901715a8189d10a0"
     },
     "auth_group": {
       "rows": 0,
@@ -264,36 +264,36 @@
       "sha256": "a4888c2ab160ab939fc0b64f5900e808f88164ee2e846c9d38d87f8e17306b95"
     },
     "collaboration_groups": {
-      "rows": 30,
-      "sha256": "dfe31ab104f73b6d3edf41e982328f86030229e1ee39d1307f9a20c368d84444"
+      "rows": 44,
+      "sha256": "e2f6eea1ad4e088ee61e702081b441507ef097bafb95d0dc1eb73f7aab592f24"
     },
     "cost_allocations": {
-      "rows": 36,
-      "sha256": "50460f07d7b1cf7f521edc1a4eecefdbb834c722477053d3dac7b847df5362b2"
+      "rows": 87,
+      "sha256": "38b4b390483feb3d27d3350d8bbcd550caab09c7f11c79f800fe2e343ee7082e"
     },
     "cost_components": {
-      "rows": 42,
-      "sha256": "eb07f29786513bd3c894fc359f1a6eab8c138147450b0def9f7e8d6fca47d465"
+      "rows": 76,
+      "sha256": "edb3daa431f8d4454d705eda8bdcf4848f965edb1d1b8f1b489696aabfc8222e"
     },
     "cost_profiles": {
       "rows": 5,
       "sha256": "29c5053d99aa12a50fedf4e548ff6862cf6358a6a0f58076fdd659ee5b44a820"
     },
     "delivery_demands": {
-      "rows": 48,
-      "sha256": "090b42fbf3ad24514d9a9aa839f10ea34729f0c4bba684921e857e02cdaf170b"
+      "rows": 75,
+      "sha256": "fb1accd3efd93a0b96e916f4da2b8e72be96b79dc7feba81d4abc874921fb650"
     },
     "delivery_waves": {
       "rows": 0,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "demand_cost_inputs": {
-      "rows": 36,
-      "sha256": "befcd0cbb5dd132367c937ff5888e5386a7201c18136bf37248b60c89df86a71"
+      "rows": 87,
+      "sha256": "66c513664cd0a29d23fa6e1a771dcf01b6971a67a4f42b0f508eb4a22ed2b386"
     },
     "demand_items": {
-      "rows": 92,
-      "sha256": "e8485591ff154bf07e42f082f81eec196635ea6ee42442899a89f58ac50ab068"
+      "rows": 145,
+      "sha256": "c747955c1623de1f90ef19d1a940b5ffd8d74f44b6083496106cc03306efbec6"
     },
     "demand_sourcing_options": {
       "rows": 0,
@@ -320,36 +320,36 @@
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "economic_evaluations": {
-      "rows": 18,
-      "sha256": "d9f15751cc3974b5aea00d1bee92c5017880a1e7ed9ac023ff6448f8c2ef94ff"
+      "rows": 34,
+      "sha256": "03844e4f67665facb21bedddb2350d62572baf847b77cdeeb4b0cc54f2ef1b98"
     },
     "external_user_access": {
       "rows": 11,
       "sha256": "c2743cdfe234223dda0bfb6d5a059df821ca92112ac8277d6828550a5f06969d"
     },
     "f3_evaluations": {
-      "rows": 24,
-      "sha256": "2c37dcda93e32080517b9a6596a7fd5dc82572ec0fdbbcd8f22e368b85430b38"
+      "rows": 55,
+      "sha256": "ed1748b42f4d778adf576ea22971bd1ccf685dec0441d767e0a73d48cb319a33"
     },
     "f4_evaluations": {
-      "rows": 18,
-      "sha256": "0ec95e1cdce0d77a124aabbd15809cb66a62d17ccb81265075b38f596078766a"
+      "rows": 43,
+      "sha256": "01cb0223d89095cd3b893d456b06aca132b5c19e4048092eac5a2666d137ddb1"
     },
     "final_plan_demands": {
-      "rows": 2,
-      "sha256": "cec4f1a254a3f0c53cfae1b1f4d79461f82591d01a4ab7a3f2702df3ca7e1996"
+      "rows": 13,
+      "sha256": "dff27135f89422fe510065ca8929b6f9184d7d6adbb041a43c5650eb9228cadd"
     },
     "final_plans": {
-      "rows": 1,
-      "sha256": "f58380a6c33f15e61bb9ed144503932ec3fed390865039342cf772af04d93339"
+      "rows": 4,
+      "sha256": "ca0ffcead589eabbd72725cb972d7a32de861df27a4b0a87509d36dade41f808"
     },
     "fulfillment_plans": {
-      "rows": 35,
-      "sha256": "4689b7f0aa9c6aee5f699f26257838c0ed71d24383fed786760f2d8f5ae05f6d"
+      "rows": 61,
+      "sha256": "2fb6f51ab055cda33b2ea95a04ccff1166a6d5a5d2dc0a328a4dd9794d93df0a"
     },
     "group_demands": {
-      "rows": 90,
-      "sha256": "af6e2c42e96ec7c3f839ee00815c25125d75a0fa6bbc276aafca9311ec01d196"
+      "rows": 145,
+      "sha256": "1a7099ad73ff1669e67ad350de932669faa054eb7c49bb23a5bcaf6dad57d530"
     },
     "hub_coverage_evidence": {
       "rows": 0,
@@ -361,23 +361,23 @@
     },
     "inventory_balances": {
       "rows": 562,
-      "sha256": "dfac21dfb7f6c2e6b4b7ad325acad8fa0287ccd495dc3af7658a73459351ce50"
+      "sha256": "928a14662b68483dc7fc48cff0f363403e28ef86aa17871fc8ee22f49b989a4a"
     },
     "inventory_reservations": {
-      "rows": 10,
-      "sha256": "1cfeed031b5c32d0e2bf07523624117a42ee4dbed5e280e7acc1340d01a3259e"
+      "rows": 57,
+      "sha256": "94c2ab8b18174eba0eaea8e6bcdccb66f7f9c3c5a0c8cf74c0146396f1ff4e9c"
     },
     "inventory_transactions": {
-      "rows": 572,
-      "sha256": "65898cb88fa4633807a81bba85ae093584943ffd7b122f7e92363215c1bcc34f"
+      "rows": 623,
+      "sha256": "543051848a9eadfaa1aa81cae29cba497273f5eaf6b4543ebd5a048e33229c49"
     },
     "items": {
       "rows": 36,
       "sha256": "f2e1ad3441b889eeda73cf0c7b2343d04d54c29ebebd4e5e1dc4e1c0642c45a3"
     },
     "logistics_execution_events": {
-      "rows": 0,
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      "rows": 8,
+      "sha256": "93c9fa1af453a5fa95f42a27a33a5fe93a2d74a1e8b87dd78b139c4c9914de4d"
     },
     "logistics_fleet_holds": {
       "rows": 0,
@@ -392,28 +392,28 @@
       "sha256": "af6ebdef7a413e8b76ed45040992fb745517e937c7e7548e8928f5565a024fdd"
     },
     "outlets": {
-      "rows": 13,
-      "sha256": "bd995d64538dd0c7e533781db549af8059c150be51fdec02bc1cf0f91318eaab"
+      "rows": 14,
+      "sha256": "11d4067727a859a2c37a970303fb178635e17d9772870c20c2d82f016561f0a7"
     },
     "plan_decisions": {
-      "rows": 1,
-      "sha256": "4ccf8e3a1ece45fb8bb7bc15b2f154eeb870fd51d92e2c5f905d70ae218d79e6"
+      "rows": 4,
+      "sha256": "d683a5d32ac71dc73b1b021aed22c2e9cd40e6528f732d2efee2e36c4ab645db"
     },
     "planning_parameters": {
       "rows": 8,
-      "sha256": "37486cc83f861ab482117488ab042def36bf986282e3577ec80dd96e712a601e"
+      "sha256": "6f664007667088d4c5a77c2d0c1fbf3184d6d076fa491875ab88cbbaad671c32"
     },
     "planning_run_demands": {
-      "rows": 92,
-      "sha256": "5ec1bfac5df8d5a996b11501010223a3bb5e881364f59eacc8346c6e8cad87d0"
+      "rows": 123,
+      "sha256": "80b3fd453445239df596fa157669aa1f08bdbdbc101cc16cefb88c861534b381"
     },
     "planning_runs": {
-      "rows": 16,
-      "sha256": "6c7a59e0e9682c5ddc7ec155713b2a217a90790c482940d8c58c4ce01b82f292"
+      "rows": 25,
+      "sha256": "60f268c90ff4a91e73fbcb0e05a96864df6043d89ca473c8a6b4bac9f89f7440"
     },
     "provider_availability": {
-      "rows": 142,
-      "sha256": "faa343df2c85b05df5d8ee6034bea1be1bf3284617ebce5d84f5153940623208"
+      "rows": 144,
+      "sha256": "d5a601e07ee841cb8fb6ae5cd472e037234e78a0e724caafd463e7832c6918c8"
     },
     "provider_supplier_coverage": {
       "rows": 10,
@@ -440,40 +440,40 @@
       "sha256": "e942ae5cd93b48bb3f609dbd920743718e70df085aceea8e8475977c600ec044"
     },
     "supplier_confirmations": {
-      "rows": 31,
-      "sha256": "630d69b0bd678398fd503393c3f73938996280ed62d0278b027236b8cfbd77df"
+      "rows": 58,
+      "sha256": "9b440ce87e21ec78ef1bf2717e03c67d83f9a2e1696e805229d8e800038a687d"
     },
     "supplier_item_promises": {
-      "rows": 51,
-      "sha256": "c8c0e2e99ff5f0dcfd28fe0f547f4c31e02fc8c2c6b99647ac3e34552088d9ae"
+      "rows": 104,
+      "sha256": "c2dc3f2abdd1290088e1deb3c7e71662eda8796505f7fcfc6d50ca577d4ebd16"
     },
     "supplier_items": {
       "rows": 281,
       "sha256": "19b3a8ff6f7d44f10f5863af2412fc54c72ed0ec381282737ea6c3523844759d"
     },
     "supplier_requests": {
-      "rows": 30,
-      "sha256": "7cc04948c89f967c125d62cf75bdf62ac856c981eb8b07ce10c4b5283240a7d0"
+      "rows": 57,
+      "sha256": "363e7707ab91dd7e89efc4d9c66498f11ca90d26d7b8d050d415f3182d71b3c8"
     },
     "suppliers": {
       "rows": 10,
       "sha256": "6c9fb7a90f2700a944a40f1db5fc30c948c9c84605573a1bd3598f9295139e1b"
     },
     "transport_handover_responses": {
-      "rows": 1,
-      "sha256": "efb3a5ae5bb29b2ff087952fa741599db58f2c72e95730a8516605434e2acc92"
+      "rows": 4,
+      "sha256": "b353a65f4a7a678bcba9d25f9d5c968c6eea9d0720f4870b312ebdcada379a7c"
     },
     "transport_handovers": {
-      "rows": 1,
-      "sha256": "8dcb6d48eeb9ef65a5c52363ced16bb46cf301a708b7e80e346f055b52b95493"
+      "rows": 4,
+      "sha256": "99289586d06e295ac230943ac684ee44959b7fb886230a732ff9319f6cffdf6e"
     },
     "transport_providers": {
       "rows": 1,
       "sha256": "d4912c60436bc8f424ca5f3ef221377a781277aec20277caded8ae7aba0ab3b5"
     },
     "user_outlet_access": {
-      "rows": 33,
-      "sha256": "6921066b256f312ac3df6fd85a0be1ca8c5a154bd0bed22d3b1eac8d289bee38"
+      "rows": 35,
+      "sha256": "5549e5bf38e6fdbc40c702ed78ad681f5623d5117d4126dbb81cd7ef7abfc2b3"
     },
     "user_roles": {
       "rows": 17,
@@ -481,7 +481,7 @@
     },
     "users": {
       "rows": 17,
-      "sha256": "2a1260cb7cc941981afb83f4eabee686802ff5e3feb7164d6633f747b82e5e60"
+      "sha256": "e3f3e8ba1b7b4a5513d3d0786b03251054f008bd963d5c104cb266c641a9b2c4"
     },
     "users_groups": {
       "rows": 0,
@@ -505,19 +505,22 @@
     }
   },
   "table_count": 67,
-  "total_rows": 5462,
+  "total_rows": 6165,
   "demo_accounts": 17,
   "sanitation": [
-    "unusable passwords",
-    "removed sessions and tokens",
-    "cleared audit IPs",
-    "pseudonymized personal display names",
-    "redacted one unverified Outlet address, duplicate display label and matching audit values on release clone"
+    "Preserved 17 demo account password hashes",
+    "Removed existing authentication tokens",
+    "Verified zero login sessions",
+    "Cleared 26 audit IP addresses"
   ],
-  "dump_bytes": 744747,
-  "dump_sha256": "1b9a8f690e890bfacbc2e42fabe18e482b1c48843a75653133989d0489580fa6",
-  "privacy_findings": {},
-  "status": "LOCAL_RELEASE_CANDIDATE_PENDING_REVIEW",
+  "dump_bytes": 1083505,
+  "dump_sha256": "0bb005ca6b1312dce58008da34634c4284f8fbb3eb63774b788df0652a1f9611",
+  "privacy_findings": [
+    "User confirmed all data is demo data",
+    "Demo password hashes retained",
+    "Full independent privacy audit not performed"
+  ],
+  "status": "PUBLIC_DEMO_CANDIDATE_PENDING_CODESPACE_TEST",
   "datasets": {
     "CoLogi_Dataset_v7.xlsx": {
       "sha256": "4b4dacf6389625c164e5a9490340994219645b5c310ad65e769ca2c9b68e01d0",
@@ -532,5 +535,7 @@
       "sha256": "5ce02e1a580ca0cb8d1df8340730d80b3f2666a3ff6bd73135eea938a3bbc196",
       "bytes": 147785
     }
-  }
+  },
+  "snapshot_date": "2026-12-03",
+  "fingerprint_method": "SHA256 of UTF-8 JSONB row text, sorted using C collation and joined by LF"
 }

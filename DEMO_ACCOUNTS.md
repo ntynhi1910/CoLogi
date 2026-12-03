@@ -1,6 +1,11 @@
 # Tài khoản demo
 
-Trình cài đặt đặt mật khẩu cho các tài khoản này. Hãy xem `.env` của bản cài đặt.
+Bản bàn giao ngày 03/12/2026 giữ nguyên toàn bộ 17 tài khoản, mật khẩu, vai trò và phạm vi truy cập hiện tại.
+
+- Sử dụng email trong bảng bên dưới và mật khẩu do nhóm cung cấp riêng.
+- Không sử dụng COLOGI_DEMO_PASSWORD trong .env để đăng nhập các tài khoản đã có mật khẩu.
+- Chỉ sử dụng các tài khoản này cho mục đích demo CoLogi.
+- Quá trình Bootstrap không đặt lại mật khẩu của các tài khoản hiện tại.
 
 | ID | Email | Vai trò | Đơn vị | Outlet | Context |
 |---|---|---|---|---|---|
